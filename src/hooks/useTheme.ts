@@ -4,10 +4,6 @@ export type ThemeName = "light" | "dark";
 
 const STORAGE_KEY = "gonkforge.theme";
 
-function systemTheme(): ThemeName {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
 function storedTheme(): ThemeName | null {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
@@ -17,27 +13,17 @@ function storedTheme(): ThemeName | null {
   }
 }
 
-export function useTheme(): { theme: ThemeName; toggleTheme: () => void } {
-  const [choice, setChoice] = useState<ThemeName | null>(storedTheme);
-  const [system, setSystem] = useState<ThemeName>(systemTheme);
-  const theme = choice ?? system;
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => setSystem(media.matches ? "dark" : "light");
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
+export function useTheme(): { theme: ThemeName; setTheme: (theme: ThemeName) => void; toggleTheme: () => void } {
+  const [theme, setThemeState] = useState<ThemeName>(() => storedTheme() ?? "light");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#121820" : "#f3efe4");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0F1115" : "#F7F7F8");
   }, [theme]);
 
-  const toggleTheme = () => {
-    const next: ThemeName = theme === "dark" ? "light" : "dark";
-    setChoice(next);
+  const setTheme = (next: ThemeName) => {
+    setThemeState(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -45,5 +31,9 @@ export function useTheme(): { theme: ThemeName; toggleTheme: () => void } {
     }
   };
 
-  return { theme, toggleTheme };
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
+  return { theme, setTheme, toggleTheme };
 }

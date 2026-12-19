@@ -1,12 +1,15 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { BOOK, DEX_TIERS } from "../data/book";
 import { FUSION_SLUGS, RARITY_OPTIONS } from "../data/lookups";
+import { PAGE_COPY } from "../data/nav";
 import type { BookDroid, PageFilter, RarityFilter, StatusFilter, TypeFilter } from "../data/types";
 import type { ProgressController } from "../hooks/useProgress";
-import { decodeProgress, encodeProgress } from "../lib/codec";
 import { normalize } from "../lib/normalize";
-import { Button, Note, Section, Segmented, SelectField, StepButton, TextInput } from "./Controls";
+import { Section, Segmented, SelectField, StepButton, TextInput } from "./Controls";
 import { DroidPortrait } from "./DroidPortrait";
+import { MetricCard, MetricGrid } from "./MetricCard";
+import { PageHeader } from "./PageHeader";
+import { ProgressCode } from "./ProgressCode";
 
 const PAGE_OPTIONS: { value: PageFilter; label: string }[] = [
   { value: "All", label: "All pages" },
@@ -32,20 +35,18 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
 ];
 
 export function TrackerTab({ progress }: { progress: ProgressController }) {
-  const { droidex, dexOwned, inventory, setTier, toggleDex, setCount, replaceAll } = progress;
+  const { droidex, dexOwned, inventory, setTier, toggleDex, setCount } = progress;
   const [bookPage, setBookPage] = useState<PageFilter>("All");
   const [bookRarity, setBookRarity] = useState<RarityFilter>("All");
   const [bookType, setBookType] = useState<TypeFilter>("All");
   const [bookStatus, setBookStatus] = useState<StatusFilter>("All");
   const [bookQuery, setBookQuery] = useState("");
-  const [importCode, setImportCode] = useState("");
-  const [progressNote, setProgressNote] = useState("");
 
   const droidexCount = BOOK.filter((droid) => droidex[droid.slug] !== undefined).length;
   const scourgedexCount = BOOK.filter((droid) => dexOwned.includes(droid.slug)).length;
   const missingFusions = FUSION_SLUGS.filter((slug) => !dexOwned.includes(slug)).length;
   const onHandTotal = BOOK.reduce((sum, droid) => sum + (inventory[droid.slug] ?? 0), 0);
-  const progressCode = useMemo(() => encodeProgress(droidex, dexOwned, inventory), [droidex, dexOwned, inventory]);
+  const copy = PAGE_COPY.tracker;
 
   const bookList = BOOK.filter((droid) => {
     if (bookPage !== "All" && String(droid.page) !== bookPage) return false;
@@ -59,53 +60,18 @@ export function TrackerTab({ progress }: { progress: ProgressController }) {
     return true;
   });
 
-  const loadProgress = () => {
-    const parsed = decodeProgress(importCode);
-    if (!parsed) {
-      setProgressNote("That progress code couldn't be read. Paste the whole code, starting with DT1|.");
-      return;
-    }
-    replaceAll(parsed);
-    setImportCode("");
-    setProgressNote("Progress loaded.");
-  };
-
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(progressCode);
-      setProgressNote("Progress code copied.");
-    } catch {
-      setProgressNote("Select the progress code and copy it.");
-    }
-  };
-
   return (
+    <>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} />
+      <MetricGrid>
+        <MetricCard label="Droidex Progress" value={`${droidexCount}/101`} hint="Tiers recorded" progress={droidexCount / 101} />
+        <MetricCard label="Scourgedex Progress" value={`${scourgedexCount}/101`} hint="Submitted to the book" progress={scourgedexCount / 101} />
+        <MetricCard label="Missing Fusions" value={`${missingFusions}/28`} hint="Still needed in Scourgedex" progress={(28 - missingFusions) / 28} />
+        <MetricCard label="Scourge On Hand" value={`${onHandTotal}`} hint="Copies across the book" />
+      </MetricGrid>
     <Section heading="Droidex & Scourgedex Tracker">
       <p>All 101 droids in the in-game book order, pages 1/5 to 5/5. Scourgedex and Scourge-on-hand checkmarks are shared with the Scourge Craft Planner. Tiers, checkmarks, and counts save in this browser automatically.</p>
-      <div className="stats">
-        <span>Droidex: {droidexCount}/101</span>
-        <span>Scourgedex: {scourgedexCount}/101</span>
-        <span>Missing Fusions: {missingFusions}/28</span>
-        <span>Scourge On Hand: {onHandTotal}</span>
-      </div>
-      <div className="code-panel">
-        <div className="code-block">
-          <span>Your progress code</span>
-          <code>{progressCode}</code>
-          <Button label="Copy code" quiet onClick={() => void copyCode()} />
-        </div>
-        <form
-          className="paste-row"
-          onSubmit={(event) => {
-            event.preventDefault();
-            loadProgress();
-          }}
-        >
-          <TextInput label="Paste a progress code to load" value={importCode} onChange={setImportCode} placeholder="DT1|..." />
-          <Button label="Load" type="submit" />
-        </form>
-      </div>
-      {progressNote !== "" ? <Note>{progressNote}</Note> : null}
+      <ProgressCode progress={progress} />
       <div className="toolbar">
         <Segmented label="Book page" value={bookPage} options={PAGE_OPTIONS} onChange={setBookPage} />
         <Segmented label="Droid type" value={bookType} options={TYPE_OPTIONS} onChange={setBookType} />
@@ -135,6 +101,7 @@ export function TrackerTab({ progress }: { progress: ProgressController }) {
         <p>No droids match these filters.</p>
       )}
     </Section>
+    </>
   );
 }
 
