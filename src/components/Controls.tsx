@@ -131,7 +131,7 @@ export function BulletList({ items }: { items: string[] }) {
 export function DataTable({ columns, rows, align }: { columns: string[]; rows: string[][]; align?: ColumnAlign[] }) {
   return (
     <div className="table-wrap">
-      <table className={columns.length >= 5 ? "wide" : undefined}>
+      <table className={columns.length >= 5 ? "wide compact-stack" : undefined}>
         <thead>
           <tr>
             {columns.map((column) => (
