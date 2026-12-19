@@ -1,10 +1,13 @@
 import { useMemo, useState } from "react";
+import { PAGE_COPY } from "../data/nav";
 import { RARITIES, RARITY_OPTIONS, ROLE_OPTIONS } from "../data/lookups";
 import { RECIPES } from "../data/recipes";
 import type { Rarity, RarityFilter, Recipe, RoleFilter } from "../data/types";
 import { normalize } from "../lib/normalize";
 import { Button, Callout, Section, SelectField, TextInput } from "./Controls";
 import { DroidPortrait } from "./DroidPortrait";
+import { MetricCard, MetricGrid } from "./MetricCard";
+import { PageHeader } from "./PageHeader";
 
 function matches(recipe: Recipe, query: string): boolean {
   const needle = normalize(query);
@@ -22,9 +25,19 @@ export function FusionTab() {
     [query, rarity, role],
   );
   const isFiltered = query !== "" || rarity !== "All" || role !== "All";
+  const rarityCount = new Set(filtered.map((recipe) => recipe.rarity)).size;
+  const roleCount = new Set(filtered.map((recipe) => recipe.role)).size;
+  const copy = PAGE_COPY.fusion;
 
   return (
     <>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} />
+      <MetricGrid>
+        <MetricCard label="Fusion recipes" value={`${RECIPES.length}`} hint="Fusion-only droids" />
+        <MetricCard label="Showing" value={`${filtered.length}`} hint={`of ${RECIPES.length} recipes`} progress={filtered.length / RECIPES.length} />
+        <MetricCard label="Rarities in view" value={`${rarityCount}`} hint="Common through Mythic" />
+        <MetricCard label="Classes in view" value={`${roleCount}`} hint="Worker, Astromech, Battle, Protocol" />
+      </MetricGrid>
       <Section heading="Fusion rules">
         <Callout lead="Scourge fusions">
           <p>
@@ -79,8 +92,9 @@ function RecipeGroup({ rarity, recipes }: { rarity: Rarity; recipes: Recipe[] })
             <div>
               <p className="kicker">Fusion droid</p>
               <h4>{recipe.name}</h4>
-              <p className="meta">
-                {recipe.rarity} · {recipe.role}
+              <p className={`meta rarity-${recipe.rarity.toLowerCase()}`}>
+                <span className="rarity-badge">{recipe.rarity}</span>
+                <span>{recipe.role}</span>
               </p>
             </div>
           </div>

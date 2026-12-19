@@ -20,19 +20,21 @@ export function DroidPortrait({
   const pictured = hasDroidPicture(slug) && !failed;
   return (
     <figure className={`portrait portrait--${size} rarity-${tone.toLowerCase()}`}>
-      {pictured ? (
-        <img
-          src={`/droids/${slug}.png`}
-          alt=""
-          width={size === "lg" ? 96 : 72}
-          height={size === "lg" ? 96 : 72}
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <span className="portrait-fallback">{tone}</span>
-      )}
+      <span className="portrait-frame">
+        {pictured ? (
+          <img
+            src={`/droids/${slug}.png`}
+            alt=""
+            width={size === "lg" ? 88 : 64}
+            height={size === "lg" ? 88 : 64}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <span className="portrait-fallback">{tone}</span>
+        )}
+      </span>
       {showName ? <figcaption>{name}</figcaption> : null}
     </figure>
   );

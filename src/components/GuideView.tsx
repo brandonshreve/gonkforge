@@ -1,9 +1,13 @@
-import type { GuideSection } from "../data/strategy";
+import { PAGE_COPY } from "../data/nav";
+import type { GuideSection, GuideTab } from "../data/strategy";
 import { BulletList, Callout, DataTable, Section } from "./Controls";
+import { PageHeader } from "./PageHeader";
 
-export function GuideView({ sections }: { sections: GuideSection[] }) {
+export function GuideView({ tab, sections }: { tab: GuideTab; sections: GuideSection[] }) {
+  const copy = PAGE_COPY[tab];
   return (
     <>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} />
       {sections.map((section) => (
         <Section key={section.heading} heading={section.heading}>
           {section.blocks.map((block, index) => {

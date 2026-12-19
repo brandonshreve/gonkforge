@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
+import { BOOK } from "../data/book";
 import { INGREDIENTS } from "../data/ingredients";
 import { DEX_DROIDS, DISPLAY_NAME, FUSION_SLUGS, INGREDIENT_SLUGS, NAME_LOOKUP, RARITY_OPTIONS } from "../data/lookups";
+import { PAGE_COPY } from "../data/nav";
 import type { DexKindFilter, IngredientInfo, RarityFilter, TargetScope } from "../data/types";
 import type { ProgressController } from "../hooks/useProgress";
 import { normalize } from "../lib/normalize";
@@ -9,6 +11,8 @@ import { planCrafts, type CraftPlan, type ExtraPlan, type PlanSlot } from "../li
 import { rankPreservationTargets, type PreservationTarget } from "../lib/ranking";
 import { Button, Note, Section, Segmented, SelectField, StepButton, TextInput } from "./Controls";
 import { DroidPortrait } from "./DroidPortrait";
+import { MetricCard, MetricGrid } from "./MetricCard";
+import { PageHeader } from "./PageHeader";
 
 const KIND_OPTIONS: { value: DexKindFilter; label: string }[] = [
   { value: "All", label: "All (66)" },
@@ -22,7 +26,7 @@ const SCOPE_OPTIONS: { value: TargetScope; label: string }[] = [
 ];
 
 export function PlannerTab({ progress }: { progress: ProgressController }) {
-  const { dexOwned, inventory, toggleDex, setDexOwned, setCount, clearInventory } = progress;
+  const { droidex, dexOwned, inventory, toggleDex, setDexOwned, setCount, clearInventory } = progress;
   const [pasteText, setPasteText] = useState("");
   const [pasteNote, setPasteNote] = useState("");
   const [pickerQuery, setPickerQuery] = useState("");
@@ -99,8 +103,24 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
     setPasteNote(notes.join(" · "));
   };
 
+  const copy = PAGE_COPY.planner;
+  const droidexCount = BOOK.filter((droid) => droidex[droid.slug] !== undefined).length;
+  const scourgedexMarked = dexFusions.length + dexIngredients.length;
+
   return (
     <>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} />
+      <MetricGrid>
+        <MetricCard label="Droidex Progress" value={`${droidexCount}/101`} hint="Tiers recorded" progress={droidexCount / 101} />
+        <MetricCard
+          label="Scourgedex Progress"
+          value={`${scourgedexMarked}/66`}
+          hint={`${dexFusions.length}/28 fusions · ${dexIngredients.length}/38 ingredients`}
+          progress={scourgedexMarked / 66}
+        />
+        <MetricCard label="Craftable Now" value={`${plan.recommended.length}`} hint="Optimal fusions from inventory" />
+        <MetricCard label="Scourge On Hand" value={`${totalSelected}`} hint="Selected ingredient copies" />
+      </MetricGrid>
       <Section heading="Step 1 — Already in My Scourgedex">
         <div className="split-head">
           <p>
