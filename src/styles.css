@@ -225,8 +225,8 @@ h1, h2, h3, h4 { font-weight: 650; letter-spacing: -0.03em; margin: 0; }
   min-width: 0;
   padding: 28px 32px 48px;
 }
-main { display: flex; flex-direction: column; gap: 16px; }
-main > [role="region"] { display: flex; flex-direction: column; gap: 16px; }
+main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+main > [role="region"] { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 .page-header {
   display: flex;
@@ -287,6 +287,7 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; }
   border-radius: var(--radius);
   background: var(--bg-elevated);
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 .section h2 {
   font-size: 1.05rem;
@@ -532,19 +533,19 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; }
 .count { min-width: 1.6rem; text-align: center; color: var(--text-tertiary); }
 .count.is-hot { color: var(--text); font-weight: 700; }
 
-.code-panel { align-items: stretch; }
+.code-panel { align-items: stretch; min-width: 0; }
 .code-panel .note { flex: 1 1 100%; }
 .code-panel--compact { flex-direction: column; }
-.code-block { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; }
+.code-block { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
 .code-block span { font-size: 0.78rem; color: var(--text-tertiary); font-weight: 550; }
 .code-block code {
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font-size: 0.75rem;
   line-height: 1.45;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   user-select: all;
   min-height: 0;
-  overflow-x: auto;
   background: var(--bg-sunken);
 }
 .paste-row { flex: 1 1 auto; }
@@ -583,6 +584,7 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; }
   border: 1px solid var(--border);
   border-radius: 10px;
   max-width: 100%;
+  min-width: 0;
 }
 table { width: 100%; border-collapse: collapse; }
 table.wide { min-width: 720px; }
@@ -662,21 +664,93 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
   .metric-card { padding: 14px 16px; }
   .metric-value { font-size: 1.3rem; }
   .section { padding: 16px; }
-  .recipe-card, .recipe-line { align-items: stretch; }
-  .recipe-card { flex-direction: column; }
-  .recipe-result, .ingredients { flex: 1 1 auto; width: 100%; }
-  table:not(.wide) thead { display: none; }
-  table:not(.wide),
-  table:not(.wide) tbody,
-  table:not(.wide) tr,
-  table:not(.wide) td { display: block; width: auto; }
-  table:not(.wide) tr { padding: 8px 0 10px; border-bottom: 1px solid var(--border-soft); }
-  table:not(.wide) td { border: 0; padding: 6px 0 0; }
-  table:not(.wide) .cell-label {
+  .recipe,
+  .recipe-card,
+  .recipe-line,
+  .extra,
+  .target {
+    align-items: stretch;
+    padding: 14px;
+  }
+  .recipe-card,
+  .recipe-line {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .recipe-result,
+  .ingredients { flex: 1 1 auto; width: 100%; }
+  .recipe-result { flex-wrap: nowrap; }
+  .recipe-card .equals,
+  .recipe-line .equals,
+  .recipe-card .plus,
+  .recipe-line .plus { display: none; }
+  .recipe-card .ingredients,
+  .recipe-line .ingredients {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    justify-items: stretch;
+    align-items: start;
+  }
+  .recipe-card .ingredients::before {
+    content: "Needs";
+    grid-column: 1 / -1;
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+  .recipe-card .ingredient,
+  .recipe-line .ingredient {
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+  .recipe-card .ingredients .portrait,
+  .recipe-line .ingredients .portrait,
+  .recipe-line .mini { width: 100%; }
+  .recipe-card .ingredients .portrait-frame,
+  .recipe-line .ingredients .portrait-frame {
+    width: 64px;
+    height: 64px;
+  }
+  .card-grid--tracker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tracker-card { padding: 10px 8px; }
+  .tracker-card .pill { width: 100%; }
+  .tier-row .pill { width: auto; }
+  table thead { display: none; }
+  table,
+  table tbody,
+  table tr,
+  table td { display: block; width: auto; }
+  table.wide { min-width: 0; }
+  table tr {
+    padding: 12px 14px 14px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  table tbody tr:nth-child(even) { background: var(--bg-sunken); }
+  table td {
+    border: 0;
+    padding: 10px 0 0;
+  }
+  table td:first-child { padding-top: 0; }
+  table td.num { text-align: left; }
+  table .cell-label {
     display: block;
     color: var(--text-tertiary);
     font-size: 0.72rem;
     font-weight: 650;
+    margin-bottom: 2px;
+  }
+  table.compact-stack td:not(:first-child) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 6px;
+  }
+  table.compact-stack td:not(:first-child) .cell-label {
+    margin-bottom: 0;
+    flex: none;
   }
 }
 
