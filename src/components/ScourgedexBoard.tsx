@@ -252,11 +252,13 @@ function ScourgeTile({
     .join(" ");
 
   const status =
-    mark === "base"
+    count > 0 && selected
       ? `, submitted to Scourgedex, ${count} in base`
-      : mark === "dex"
-        ? ", submitted to Scourgedex"
-        : ", not submitted";
+      : count > 0
+        ? `, ${count} in base, not submitted`
+        : selected
+          ? ", submitted to Scourgedex"
+          : ", not submitted";
 
   const pressTimer = useRef<number | null>(null);
   const longPressed = useRef(false);

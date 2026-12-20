@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { ProgressState } from "../lib/codec";
 import { nextPlannerMark } from "../lib/plannerMark";
 import { loadProgress, saveProgress } from "../lib/storage";
+import { applySubmitToDex } from "../lib/submit";
 
 export function useProgress() {
   const [state, setState] = useState<ProgressState>(loadProgress);
@@ -75,11 +76,29 @@ export function useProgress() {
     });
   }, []);
 
+  const submitToDex = useCallback((slug: string) => {
+    setState((prev) => {
+      const next = applySubmitToDex(prev.dexOwned, prev.inventory, slug);
+      return { ...prev, dexOwned: next.dexOwned, inventory: next.inventory };
+    });
+  }, []);
+
   const replaceAll = useCallback((next: ProgressState) => {
     setState(next);
   }, []);
 
-  return { ...state, setTier, toggleDex, setDexOwned, setCount, clearInventory, cycleMark, resetMarks, replaceAll };
+  return {
+    ...state,
+    setTier,
+    toggleDex,
+    setDexOwned,
+    setCount,
+    clearInventory,
+    cycleMark,
+    resetMarks,
+    submitToDex,
+    replaceAll,
+  };
 }
 
 export type ProgressController = ReturnType<typeof useProgress>;

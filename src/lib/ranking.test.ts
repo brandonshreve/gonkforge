@@ -56,4 +56,45 @@ describe("rankPreservationTargets", () => {
   it("returns nothing once every fusion is in the dex", () => {
     expect(rankPreservationTargets(FUSION_SLUGS, { pz: 4 }, "all")).toEqual([]);
   });
+
+  it("boosts an unsubmitted ingredient that is already on hand", () => {
+    const baseline = rankPreservationTargets([], {}, "all");
+    const boosted = rankPreservationTargets([], { pit: 1 }, "all");
+    const pitBefore = baseline.find((target) => target.slug === "pit");
+    const pitAfter = boosted.find((target) => target.slug === "pit");
+
+    expect(pitBefore).toMatchObject({
+      tier: "Worth Scanning",
+      unsubmittedOnHand: false,
+      priorityBonus: 0,
+      reasonBadge: null,
+    });
+    expect(pitAfter).toMatchObject({
+      tier: "Top Target",
+      owned: 1,
+      unsubmittedOnHand: true,
+      priorityBonus: 1,
+      reasonBadge: "On hand · not in Scourgedex · 2-for-1",
+    });
+    expect(pitAfter?.why).toContain("guaranteed 2-for-1");
+    expect(boosted.findIndex((target) => target.slug === "pit")).toBeLessThan(
+      baseline.findIndex((target) => target.slug === "pit"),
+    );
+  });
+
+  it("does not boost an on-hand ingredient that is already in the Scourgedex", () => {
+    const targets = rankPreservationTargets(["pz"], { pz: 1 }, "all");
+    const pz = targets.find((target) => target.slug === "pz");
+    expect(pz).toMatchObject({
+      unsubmittedOnHand: false,
+      priorityBonus: 0,
+      reasonBadge: null,
+      tier: "Skip — Farm Another",
+    });
+  });
+
+  it("drops a fusion ingredient from preservation once that fusion is already on hand", () => {
+    const targets = rankPreservationTargets([], { "kl-nk": 1, pz: 1 }, "inventory");
+    expect(targets.map((target) => target.slug)).toEqual([]);
+  });
 });
