@@ -84,33 +84,37 @@ export function ScourgedexBoard({
           </span>
         </div>
 
-        <div className="scourge-nav">
-          <div className="scourge-pager">
-            <button
-              type="button"
-              className="scourge-arrow"
-              aria-label="Previous page"
-              disabled={page <= 1}
-              onClick={() => setPage((current) => (current > 1 ? ((current - 1) as PageNumber) : current))}
-            >
-              ‹
-            </button>
-            <p className="scourge-page-label">
-              Page {page} / {SCOURGEDEX_PAGE_COUNT}
-            </p>
-            <button
-              type="button"
-              className="scourge-arrow"
-              aria-label="Next page"
-              disabled={page >= SCOURGEDEX_PAGE_COUNT}
-              onClick={() =>
-                setPage((current) => (current < SCOURGEDEX_PAGE_COUNT ? ((current + 1) as PageNumber) : current))
-              }
-            >
-              ›
-            </button>
+        {allPages ? (
+          <div className="scourge-nav" aria-hidden="true" />
+        ) : (
+          <div className="scourge-nav">
+            <div className="scourge-pager">
+              <button
+                type="button"
+                className="scourge-arrow"
+                aria-label="Previous page"
+                disabled={page <= 1}
+                onClick={() => setPage((current) => (current > 1 ? ((current - 1) as PageNumber) : current))}
+              >
+                ‹
+              </button>
+              <p className="scourge-page-label">
+                Page {page} / {SCOURGEDEX_PAGE_COUNT}
+              </p>
+              <button
+                type="button"
+                className="scourge-arrow"
+                aria-label="Next page"
+                disabled={page >= SCOURGEDEX_PAGE_COUNT}
+                onClick={() =>
+                  setPage((current) => (current < SCOURGEDEX_PAGE_COUNT ? ((current + 1) as PageNumber) : current))
+                }
+              >
+                ›
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </header>
 
       <div className="scourge-tools">
