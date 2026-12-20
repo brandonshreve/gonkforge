@@ -434,7 +434,7 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; min-w
   background: var(--bg-elevated);
 }
 .recipe-card { flex-direction: row; align-items: center; }
-.recipe > .meta, .recipe > .preserve { flex: 1 1 100%; }
+.recipe > .meta, .recipe > .preserve, .recipe > .hold { flex: 1 1 100%; }
 .recipe-line, .recipe-result, .ingredients, .extra, .target {
   display: flex;
   flex-wrap: wrap;
@@ -448,11 +448,43 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; min-w
 .ingredient, .mini { display: flex; align-items: center; gap: 8px; }
 .mini { flex-direction: column; text-align: center; gap: 4px; }
 .mini .kicker { max-width: 108px; }
-.preserve {
+.preserve, .hold {
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--warn-bg);
   color: var(--warn-text);
+}
+.hold { font-weight: 600; }
+.submit-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+.submit-card > div { flex: 1 1 240px; }
+.submit-card.is-hold {
+  border-color: var(--warn-text);
+  background: var(--warn-bg);
+}
+.hold-badge, .safe-badge, .ready-badge, .reason-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+.hold-badge, .reason-badge {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.safe-badge, .ready-badge {
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .portrait {
@@ -1033,7 +1065,8 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
   .recipe-card,
   .recipe-line,
   .extra,
-  .target {
+  .target,
+  .submit-card {
     align-items: stretch;
     padding: 14px;
   }

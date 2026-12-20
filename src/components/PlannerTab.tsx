@@ -7,9 +7,9 @@ import type { TargetScope } from "../data/types";
 import type { ProgressController } from "../hooks/useProgress";
 import { normalize } from "../lib/normalize";
 import { parseDroidList } from "../lib/parse";
-import { planCrafts, type CraftPlan, type ExtraPlan, type PlanSlot } from "../lib/planner";
+import { planCrafts, type CraftPlan, type ExtraPlan, type OnHandSubmit, type PlanSlot } from "../lib/planner";
 import { rankPreservationTargets, type PreservationTarget } from "../lib/ranking";
-import { Button, Note, Section, Segmented, TextInput } from "./Controls";
+import { Button, Callout, Note, Section, Segmented, TextInput } from "./Controls";
 import { DroidPortrait } from "./DroidPortrait";
 import { MetricCard, MetricGrid } from "./MetricCard";
 import { PageHeader } from "./PageHeader";
@@ -21,7 +21,7 @@ const SCOPE_OPTIONS: { value: TargetScope; label: string }[] = [
 ];
 
 export function PlannerTab({ progress }: { progress: ProgressController }) {
-  const { droidex, dexOwned, inventory, toggleDex, setDexOwned, setCount, cycleMark, resetMarks } = progress;
+  const { droidex, dexOwned, inventory, toggleDex, setDexOwned, setCount, cycleMark, resetMarks, submitToDex } = progress;
   const [pasteText, setPasteText] = useState("");
   const [pasteNote, setPasteNote] = useState("");
   const [dexOpen, setDexOpen] = useState(true);
@@ -112,6 +112,16 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
         />
         <MetricCard label="Craftable Now" value={`${plan.recommended.length}`} hint="Optimal fusions from inventory" />
         <MetricCard label="Scourge On Hand" value={`${totalSelected}`} hint="Selected ingredient copies" />
+        <MetricCard
+          label="Ready to Submit"
+          value={`${plan.readyToSubmit.length}`}
+          hint="Unsubmitted fusion droids already in base"
+        />
+        <MetricCard
+          label="Hold for Fusion"
+          value={`${plan.holdForFusion.length}`}
+          hint="Unsubmitted copies needed for a remaining craft"
+        />
       </MetricGrid>
       <Section heading="Step 1 — Scourgedex and Base">
         <div className="split-head">
@@ -123,7 +133,7 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
         </div>
         {dexOpen ? (
           <div className="stack">
-            <p>Tap a droid once to mark it in your Scourgedex, again to mark it in your base, and a third time to reset it. On a computer, Shift-click also resets. On a phone, long-press resets. Submitted droids light up in Scourge purple. Droids in your base keep the full picture and show a count. Fusions you mark are left out of the craft suggestions.</p>
+            <p>Tap a droid once to mark it in your Scourgedex, again to mark it in your base, and a third time to reset it. On a computer, Shift-click also resets. On a phone, long-press resets. Submitted droids light up in Scourge purple. Droids in your base keep the full picture and show a count. Fusions you mark, and fusion droids already sitting unsubmitted in your base, are left out of the craft suggestions.</p>
             <ScourgedexBoard
               dexOwned={dexOwned}
               inventory={inventory}
@@ -189,6 +199,41 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
           </div>
         ) : null}
       </Section>
+
+      {plan.readyToSubmit.length > 0 ? (
+        <Section heading="Ready to Submit to Scourgedex">
+          <p>These fusion droids are already sitting in your base and are not in the Scourgedex yet. Submit them instead of spending ingredients on a duplicate craft.</p>
+          <div className="stack">
+            {plan.readyToSubmit.map((item) => (
+              <SubmitCard key={item.slug} item={item} action="Submit to Dex" onSubmit={() => submitToDex(item.slug)} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
+      {plan.safeToSubmit.length > 0 ? (
+        <Section heading="Safe to Submit to Scourgedex">
+          <p>These unsubmitted Scourge droids are on hand and either unused by remaining fusions or have a spare copy you can turn in now.</p>
+          <div className="stack">
+            {plan.safeToSubmit.map((item) => (
+              <SubmitCard key={item.slug} item={item} action="Submit to Dex" onSubmit={() => submitToDex(item.slug)} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
+      {plan.holdForFusion.length > 0 ? (
+        <Section heading="Unsubmitted — Hold for Fusion">
+          <Callout lead="Hold for Fusion">
+            Not in Scourgedex yet — hold for fusion and roll Fusion Preservation for a 2-for-1 (craft + submit both)!
+          </Callout>
+          <div className="stack">
+            {plan.holdForFusion.map((item) => (
+              <SubmitCard key={item.slug} item={item} hold />
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       <Section heading="Step 2 — Optimal Crafts">
         {totalSelected === 0 ? (
@@ -294,6 +339,7 @@ function CraftCard({ plan, onHide }: { plan: CraftPlan; onHide: () => void }) {
         <Button label="Mark in Dex (hide)" quiet onClick={onHide} />
       </div>
       <p className="meta">Why this pick: {plan.why}</p>
+      {plan.holdNote ? <p className="hold">{plan.holdNote}</p> : null}
       {plan.preservationNote ? <p className="preserve">{plan.preservationNote}</p> : null}
     </article>
   );
@@ -317,8 +363,42 @@ function ExtraCard({ extra, onHide }: { extra: ExtraPlan; onHide: () => void }) 
           {extra.recipe.name} <span className="meta">· {extra.recipe.rarity} · {extra.recipe.role}</span>
         </h4>
         <p className="meta">Left slot: Scourge {extra.left.name} (kept from {extra.usedBy}) + {formatOthers(extra.others)}</p>
+        {extra.holdNote ? <p className="hold">{extra.holdNote}</p> : null}
       </div>
       <Button label="Mark in Dex (hide)" quiet onClick={onHide} />
+    </article>
+  );
+}
+
+function SubmitCard({
+  item,
+  action,
+  onSubmit,
+  hold = false,
+}: {
+  item: OnHandSubmit;
+  action?: string;
+  onSubmit?: () => void;
+  hold?: boolean;
+}) {
+  return (
+    <article className={`submit-card${hold ? " is-hold" : ""}`}>
+      <DroidPortrait slug={item.slug} name={item.name} showName={false} />
+      <div>
+        <p className="target-title">
+          <strong>{item.name}</strong>
+          <span>
+            {item.onHand}× on hand
+            {item.kind === "fusion" ? " · Fusion" : item.kind === "ingredient" ? " · Ingredient" : ""}
+          </span>
+          {hold ? <span className="hold-badge">Unsubmitted — Hold for Fusion</span> : null}
+          {!hold && item.kind !== "fusion" ? <span className="safe-badge">Safe to Submit</span> : null}
+          {!hold && item.kind === "fusion" ? <span className="ready-badge">Ready to Submit</span> : null}
+        </p>
+        {item.neededBy.length > 0 ? <p className="meta">Needed by: {item.neededBy.join(", ")}</p> : null}
+        <p className="meta">{item.note}</p>
+      </div>
+      {action && onSubmit ? <Button label={action} onClick={onSubmit} /> : null}
     </article>
   );
 }
@@ -340,6 +420,7 @@ function TargetRow({ target }: { target: PreservationTarget }) {
           </span>
           <span className="tier-label">· {target.tier}</span>
           {target.owned > 0 ? <span>· In Your Inventory ({target.owned}×)</span> : null}
+          {target.reasonBadge ? <span className="reason-badge">{target.reasonBadge}</span> : null}
         </p>
         <p className="meta">
           Entries 1 copy covers ({target.totalEntries}): {target.missingFusions.join(", ")}

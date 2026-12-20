@@ -62,4 +62,81 @@ describe("planCrafts", () => {
       count: 2,
     });
   });
+
+  it("does not recommend crafting a fusion that is already on hand and unsubmitted", () => {
+    const plan = planCrafts({ "ax-l": 1, ig: 1, mph: 1 }, [], []);
+    expect(plan.recommended.map((craft) => craft.recipe.slug)).not.toContain("ax-l");
+    expect(plan.extras.map((extra) => extra.recipe.slug)).not.toContain("ax-l");
+    expect(plan.readyToSubmit).toEqual([
+      expect.objectContaining({
+        slug: "ax-l",
+        name: "AX-L",
+        kind: "fusion",
+        onHand: 1,
+      }),
+    ]);
+    expect(plan.readyToSubmit[0]?.note).toContain("Submit this copy instead of crafting a duplicate");
+  });
+
+  it("treats an unsubmitted fusion on hand as covering its ingredient needs", () => {
+    const plan = planCrafts({ "kl-nk": 1, pz: 1 }, [], []);
+    expect(plan.recommended.map((craft) => craft.recipe.slug)).not.toContain("kl-nk");
+    expect(plan.readyToSubmit.map((item) => item.slug)).toEqual(["kl-nk"]);
+    expect(plan.safeToSubmit).toEqual([
+      expect.objectContaining({
+        slug: "pz",
+        copiesNeeded: 0,
+        spareCopies: 1,
+      }),
+    ]);
+    expect(plan.holdForFusion).toEqual([]);
+  });
+
+  it("marks an unsubmitted ingredient with no remaining fusion need as safe to submit", () => {
+    const plan = planCrafts({ pz: 1 }, ["kl-nk"], []);
+    expect(plan.recommended).toEqual([]);
+    expect(plan.safeToSubmit).toEqual([
+      expect.objectContaining({
+        slug: "pz",
+        kind: "ingredient",
+        onHand: 1,
+        copiesNeeded: 0,
+      }),
+    ]);
+    expect(plan.holdForFusion).toEqual([]);
+  });
+
+  it("marks a spare unsubmitted ingredient copy as safe to submit", () => {
+    const plan = planCrafts({ pz: 2 }, [], []);
+    expect(plan.recommended[0]?.recipe.slug).toBe("kl-nk");
+    expect(plan.safeToSubmit).toEqual([
+      expect.objectContaining({
+        slug: "pz",
+        onHand: 2,
+        copiesNeeded: 1,
+        spareCopies: 1,
+      }),
+    ]);
+    expect(plan.holdForFusion).toEqual([]);
+    expect(plan.recommended[0]?.holdNote).toBeNull();
+  });
+
+  it("holds an unsubmitted ingredient that is still needed for a remaining fusion", () => {
+    const plan = planCrafts({ pz: 1 }, [], []);
+    expect(plan.recommended[0]?.recipe.slug).toBe("kl-nk");
+    expect(plan.recommended[0]?.left.slug).toBe("pz");
+    expect(plan.recommended[0]?.holdNote).toBe(
+      "Not in Scourgedex yet — hold for fusion and roll Fusion Preservation for a 2-for-1 (craft + submit both)!",
+    );
+    expect(plan.holdForFusion).toEqual([
+      expect.objectContaining({
+        slug: "pz",
+        onHand: 1,
+        copiesNeeded: 1,
+        spareCopies: 0,
+        neededBy: ["KL-NK"],
+      }),
+    ]);
+    expect(plan.safeToSubmit).toEqual([]);
+  });
 });

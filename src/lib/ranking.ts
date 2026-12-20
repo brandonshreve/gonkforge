@@ -1,8 +1,7 @@
 import { INGREDIENTS } from "../data/ingredients";
 import { INGREDIENT_ROLE, RARITY_RANK } from "../data/lookups";
-import { RECIPES } from "../data/recipes";
 import type { PriorityTier, Rarity, TargetScope } from "../data/types";
-import { uniqueIngredientSlugs } from "./planner";
+import { remainingUnsubmittedFusions, uniqueIngredientSlugs } from "./planner";
 
 export interface PreservationTarget {
   slug: string;
@@ -16,6 +15,9 @@ export interface PreservationTarget {
   extraSaves: number;
   tier: PriorityTier;
   why: string;
+  unsubmittedOnHand: boolean;
+  priorityBonus: number;
+  reasonBadge: string | null;
 }
 
 function scanCostText(rarity: Rarity): string {
@@ -31,7 +33,7 @@ export function rankPreservationTargets(
   inventory: Record<string, number>,
   scope: TargetScope,
 ): PreservationTarget[] {
-  const missing = RECIPES.filter((recipe) => !dexOwned.includes(recipe.slug));
+  const missing = remainingUnsubmittedFusions(inventory, dexOwned, dexOwned);
   const targets: PreservationTarget[] = [];
 
   for (const ingredient of INGREDIENTS) {
@@ -43,12 +45,15 @@ export function rankPreservationTargets(
     const totalEntries = uses.length + (needsOwnDex ? 1 : 0);
     const extraSaves = totalEntries - 1;
     const cheap = RARITY_RANK[ingredient.rarity] <= 2;
+    const unsubmittedOnHand = owned > 0 && needsOwnDex;
+    const priorityBonus = unsubmittedOnHand ? 1 : 0;
     let tier: PriorityTier;
     if (extraSaves <= 0) tier = "Skip — Farm Another";
     else if (uses.length >= 2) tier = "Top Target";
     else if (!cheap) tier = "Top Target";
     else if (ingredient.rarity === "Epic") tier = "Top Target";
     else tier = "Worth Scanning";
+    if (unsubmittedOnHand && tier === "Worth Scanning") tier = "Top Target";
 
     const names = uses.map((recipe) => recipe.name).join(", ");
     const role = INGREDIENT_ROLE[ingredient.slug] ?? "";
@@ -65,6 +70,10 @@ export function rankPreservationTargets(
         "." +
         (cheap ? "" : " Worth it if you have Credits to spare, since it saves hunting more hard Scourge parts.");
     }
+    if (unsubmittedOnHand) {
+      why +=
+        " You already have this Scourge copy on hand and it is still missing from your Scourgedex, so Fusion Preservation is a guaranteed 2-for-1: craft the fusion and submit this copy.";
+    }
 
     targets.push({
       slug: ingredient.slug,
@@ -78,6 +87,9 @@ export function rankPreservationTargets(
       extraSaves,
       tier,
       why,
+      unsubmittedOnHand,
+      priorityBonus,
+      reasonBadge: unsubmittedOnHand ? "On hand · not in Scourgedex · 2-for-1" : null,
     });
   }
 
@@ -89,6 +101,8 @@ export function rankPreservationTargets(
   targets.sort((a, b) => {
     const byTier = tierRank[a.tier] - tierRank[b.tier];
     if (byTier !== 0) return byTier;
+    const byBonus = b.priorityBonus - a.priorityBonus;
+    if (byBonus !== 0) return byBonus;
     if (scope === "all" && (a.owned > 0) !== (b.owned > 0)) return a.owned > 0 ? -1 : 1;
     const bySaves = b.extraSaves - a.extraSaves;
     if (bySaves !== 0) return bySaves;
