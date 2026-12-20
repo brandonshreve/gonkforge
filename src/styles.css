@@ -330,6 +330,54 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; min-w
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+.reputation-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) auto minmax(240px, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+.reputation-filters .field { flex: none; }
+.tier-field .segmented { flex-wrap: nowrap; }
+.standing-field { min-width: 0; }
+.standing-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+.standing-control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.standing-control strong {
+  flex: none;
+  min-width: 9.5rem;
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+.reputation-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  grid-column: 1 / -1;
+}
+.reputation-filter-actions .pill { min-height: 40px; }
+.contract-table { min-width: 0; }
+.contract-table th:nth-child(3),
+.contract-table td:nth-child(3),
+.contract-table th:nth-child(4),
+.contract-table td:nth-child(4),
+.contract-table th:nth-child(5),
+.contract-table td:nth-child(5),
+.contract-table th:nth-child(6),
+.contract-table td:nth-child(6),
+.contract-table th:nth-child(7),
+.contract-table td:nth-child(7) {
+  white-space: nowrap;
+}
 
 .button, .theme-toggle {
   border: 1px solid var(--accent);
@@ -392,6 +440,11 @@ main > [role="region"] { display: flex; flex-direction: column; gap: 16px; min-w
 .pill.is-on {
   background: var(--success-bg);
   color: var(--success-text);
+  border-color: transparent;
+}
+.pill.pill--accent.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
   border-color: transparent;
 }
 .tier-row { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
@@ -976,6 +1029,8 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
 }
 
 @media (max-width: 1100px) {
+  .reputation-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tier-field { grid-column: 1 / -1; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scourge-board-head {
     grid-template-columns: 1fr;
@@ -1025,6 +1080,9 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
 }
 
 @media (max-width: 720px) {
+  .reputation-filters { grid-template-columns: minmax(0, 1fr); }
+  .standing-control { flex-wrap: wrap; }
+  .standing-control strong { min-width: 0; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric-card { padding: 14px 16px; }
   .metric-value { font-size: 1.3rem; }

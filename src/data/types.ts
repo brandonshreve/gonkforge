@@ -20,7 +20,8 @@ export type TabId =
   | "nova"
   | "scourge"
   | "traits"
-  | "rebirth";
+  | "rebirth"
+  | "reputation";
 
 export interface IngredientRef {
   name: string;
