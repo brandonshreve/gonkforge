@@ -51,7 +51,7 @@ export const PAGE_COPY: Record<TabId, { title: string; subtitle: string }> = {
   },
   planner: {
     title: "Scourge Craft Planner",
-    subtitle: "Mark your Scourgedex, enter Scourge inventory, and get the optimal fusion crafts.",
+    subtitle: "Mark your Scourgedex and base droids on one board, then get the optimal fusion crafts.",
   },
   tracker: {
     title: "Dex Tracker",
