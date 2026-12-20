@@ -129,6 +129,7 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
               inventory={inventory}
               onToggle={toggleDex}
               onCycle={cycleMark}
+              onCountChange={setCount}
               onSetOwned={setDexOwned}
               onResetSlugs={resetMarks}
             />

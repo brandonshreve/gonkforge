@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from "react";
+import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { BOOK } from "../data/book";
 import {
   droidsOnPage,
@@ -17,6 +17,7 @@ export function ScourgedexBoard({
   inventory,
   onToggle,
   onCycle,
+  onCountChange,
   onSetOwned,
   onResetSlugs,
 }: {
@@ -24,6 +25,7 @@ export function ScourgedexBoard({
   inventory?: Record<string, number>;
   onToggle: (slug: string) => void;
   onCycle?: (slug: string, reset?: boolean) => void;
+  onCountChange?: (slug: string, count: number) => void;
   onSetOwned: (next: string[] | ((prev: string[]) => string[])) => void;
   onResetSlugs?: (slugs: string[]) => void;
 }) {
@@ -153,6 +155,7 @@ export function ScourgedexBoard({
             showCaption={allPages}
             onToggle={onToggle}
             onCycle={onCycle}
+            onCountChange={onCountChange}
           />
         ))}
       </div>
@@ -168,6 +171,7 @@ function ScourgePage({
   showCaption,
   onToggle,
   onCycle,
+  onCountChange,
 }: {
   page: PageNumber;
   owned: Set<string>;
@@ -176,6 +180,7 @@ function ScourgePage({
   showCaption: boolean;
   onToggle: (slug: string) => void;
   onCycle?: (slug: string, reset?: boolean) => void;
+  onCountChange?: (slug: string, count: number) => void;
 }) {
   const droids = droidsOnPage(page);
   const slots: (BookDroid | null)[] = [...droids];
@@ -200,6 +205,7 @@ function ScourgePage({
               dimUnrelated={fusionOnly && !isFusionRelevant(droid.slug)}
               onToggle={onToggle}
               onCycle={onCycle}
+              onCountChange={onCountChange}
             />
           ) : (
             <div key={`empty-${page}-${index}`} className="scourge-tile is-empty" aria-hidden="true" />
@@ -218,6 +224,7 @@ function ScourgeTile({
   dimUnrelated,
   onToggle,
   onCycle,
+  onCountChange,
 }: {
   droid: BookDroid;
   selected: boolean;
@@ -226,6 +233,7 @@ function ScourgeTile({
   dimUnrelated: boolean;
   onToggle: (slug: string) => void;
   onCycle?: (slug: string, reset?: boolean) => void;
+  onCountChange?: (slug: string, count: number) => void;
 }) {
   const mark = plannerMarkOf(selected, count);
   const lit = mark !== "empty";
@@ -246,21 +254,31 @@ function ScourgeTile({
         ? ", submitted to Scourgedex"
         : ", not submitted";
 
-  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+  const resetFromEvent = (event: MouseEvent<HTMLDivElement> | KeyboardEvent<HTMLDivElement>) =>
+    event.shiftKey || event.altKey || event.metaKey || event.ctrlKey;
+
+  const activate = (reset: boolean) => {
     if (onCycle) {
-      onCycle(droid.slug, event.shiftKey || event.altKey || event.metaKey || event.ctrlKey);
+      onCycle(droid.slug, reset);
       return;
     }
     onToggle(droid.slug);
   };
 
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       className={className}
       aria-pressed={lit}
       aria-label={`${droid.name}${status}`}
-      onClick={handleClick}
+      onClick={(event) => activate(resetFromEvent(event))}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate(resetFromEvent(event));
+        }
+      }}
     >
       <span className="scourge-tile-art">
         <span
@@ -268,7 +286,31 @@ function ScourgeTile({
           style={{ ["--portrait" as string]: `url("/droids/${droid.slug}.png")` }}
         />
         <img src={`/droids/${droid.slug}.png`} alt="" width={96} height={96} decoding="async" />
-        {mark === "base" ? (
+        {mark === "base" && onCountChange ? (
+          <span className="scourge-tile-stepper">
+            <button
+              type="button"
+              aria-label={`Decrease ${droid.name} in base`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onCountChange(droid.slug, count - 1);
+              }}
+            >
+              −
+            </button>
+            <span>{count}×</span>
+            <button
+              type="button"
+              aria-label={`Increase ${droid.name} in base`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onCountChange(droid.slug, count + 1);
+              }}
+            >
+              +
+            </button>
+          </span>
+        ) : mark === "base" ? (
           <span className="scourge-tile-base" aria-hidden="true">
             {count}×
           </span>
@@ -276,6 +318,6 @@ function ScourgeTile({
       </span>
       {fusionRelevant ? <span className="scourge-tile-dot" aria-hidden="true" /> : null}
       <span className="scourge-tile-name">{droid.name}</span>
-    </button>
+    </div>
   );
 }
