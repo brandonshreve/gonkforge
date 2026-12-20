@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FusionTab } from "./components/FusionTab";
 import { GuideView } from "./components/GuideView";
 import { PlannerTab } from "./components/PlannerTab";
+import { ReputationGuide } from "./components/ReputationGuide";
 import { Sidebar } from "./components/Sidebar";
 import { TrackerTab } from "./components/TrackerTab";
 import { PAGE_COPY } from "./data/nav";
@@ -54,10 +55,13 @@ export default function App() {
               <GuideView tab={id} sections={GUIDES[id]} />
             </div>
           ))}
+          <div role="region" id="panel-reputation" aria-label={PAGE_COPY.reputation.title} hidden={tab !== "reputation"}>
+            <ReputationGuide />
+          </div>
         </main>
 
         <footer>
-          <p>Checked against Droidex (v1.41–v1.42.4), DroidIndex and Droid Tycoon Helper (v1.42). Droid pictures from Droidex and DroidIndex.</p>
+          <p>Checked against Droidex (v1.41–v1.43.0), DroidIndex and Droid Tycoon Helper (v1.42). Reputation System data is from v1.43.0. Droid pictures from Droidex and DroidIndex.</p>
         </footer>
       </div>
     </div>

@@ -9,7 +9,8 @@ export type NavIcon =
   | "nova"
   | "scourge"
   | "traits"
-  | "rebirth";
+  | "rebirth"
+  | "reputation";
 
 export interface NavItem {
   id: TabId;
@@ -40,6 +41,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: "scourge", label: "Scourge & Fusions", icon: "scourge" },
       { id: "traits", label: "Traits & Companions", icon: "traits" },
       { id: "rebirth", label: "Rebirth & Crafting", icon: "rebirth" },
+      { id: "reputation", label: "Reputation System", icon: "reputation" },
     ],
   },
 ];
@@ -80,6 +82,10 @@ export const PAGE_COPY: Record<TabId, { title: string; subtitle: string }> = {
   rebirth: {
     title: "Rebirth & Crafting",
     subtitle: "Rebirth timing, Super Rebirth payouts, and crafting speed rules.",
+  },
+  reputation: {
+    title: "Reputation System",
+    subtitle: "Syndicate contracts, Standing, Boss B9's shop, and what carries through Rebirth.",
   },
 };
 

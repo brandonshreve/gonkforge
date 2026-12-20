@@ -118,5 +118,12 @@ export function NavGlyph({ name }: { name: NavIcon }) {
           <path d="M19 5.5V9h-3.5" {...stroke} />
         </svg>
       );
+    case "reputation":
+      return (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M8 20V10.5M12 20V6M16 20v-7" {...stroke} />
+          <path d="M5 20h14" {...stroke} />
+        </svg>
+      );
   }
 }

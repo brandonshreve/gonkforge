@@ -1,6 +1,6 @@
 # GonkForge
 
-Wiki and toolbox for Fortnite's Star Wars Droid Tycoon: all 28 fixed fusion recipes, the 101-droid dex in book order, a Scourge craft planner, and the strategy notes for credits, Upgrade Chips, Nova Crystals, traits, and rebirth. Checked against game data from v1.41 through v1.42.
+Wiki and toolbox for Fortnite's Star Wars Droid Tycoon: all 28 fixed fusion recipes, the 101-droid dex in book order, a Scourge craft planner, and the strategy notes for credits, Upgrade Chips, Nova Crystals, traits, rebirth, and the Reputation System. Checked against game data from v1.41 through v1.43.0.
 
 Progress (Droidex tiers, Scourgedex checks, and Scourge-on-hand counts) is saved in this browser and can be moved with a `DT1|` progress code.
 
