@@ -916,12 +916,12 @@ td.num { text-align: right; }
   padding: 1px 3px;
 }
 .scourge-tile-stepper button {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgb(28 16 3 / 16%);
+  background: rgb(28 16 3 / 22%);
   color: inherit;
   font: inherit;
   line-height: 1;
@@ -1086,6 +1086,18 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
   }
   .scourge-tile-art { width: min(100%, 76px); }
   .scourge-tile-name { font-size: 0.62rem; }
+  .scourge-tile-stepper {
+    right: 50%;
+    bottom: -8px;
+    transform: translateX(50%);
+    min-width: 64px;
+    justify-content: space-between;
+    padding: 2px 4px;
+  }
+  .scourge-tile-stepper button {
+    width: 22px;
+    height: 22px;
+  }
   .tracker-card { padding: 10px 8px; }
   .tracker-card .pill { width: 100%; }
   .tier-row .pill { width: auto; }
