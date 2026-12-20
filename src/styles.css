@@ -812,6 +812,8 @@ td.num { text-align: right; }
   color: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
   transition: transform 120ms ease, background 120ms ease;
 }
 .scourge-tile:active:not(.is-empty) {

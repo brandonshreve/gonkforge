@@ -123,7 +123,7 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
         </div>
         {dexOpen ? (
           <div className="stack">
-            <p>Tap a droid once to mark it in your Scourgedex, again to mark it in your base, and a third time to reset it. Submitted droids light up in Scourge purple. Droids in your base keep the full picture and show a count. Fusions you mark are left out of the craft suggestions.</p>
+            <p>Tap a droid once to mark it in your Scourgedex, again to mark it in your base, and a third time to reset it. On a computer, Shift-click also resets. On a phone, long-press resets. Submitted droids light up in Scourge purple. Droids in your base keep the full picture and show a count. Fusions you mark are left out of the craft suggestions.</p>
             <ScourgedexBoard
               dexOwned={dexOwned}
               inventory={inventory}

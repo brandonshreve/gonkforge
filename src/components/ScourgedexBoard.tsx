@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { BOOK } from "../data/book";
 import {
   droidsOnPage,
@@ -140,7 +140,7 @@ export function ScourgedexBoard({
 
       {cycleMode ? (
         <p className="scourge-cycle-hint">
-          Click once for Scourgedex, again for in base, a third time or Shift-click to reset.
+          Click once for Scourgedex, again for in base, a third time to reset. Shift-click or long-press also resets.
         </p>
       ) : null}
 
@@ -254,6 +254,9 @@ function ScourgeTile({
         ? ", submitted to Scourgedex"
         : ", not submitted";
 
+  const pressTimer = useRef<number | null>(null);
+  const longPressed = useRef(false);
+
   const resetFromEvent = (event: MouseEvent<HTMLDivElement> | KeyboardEvent<HTMLDivElement>) =>
     event.shiftKey || event.altKey || event.metaKey || event.ctrlKey;
 
@@ -265,6 +268,25 @@ function ScourgeTile({
     onToggle(droid.slug);
   };
 
+  const clearPress = () => {
+    if (pressTimer.current !== null) {
+      window.clearTimeout(pressTimer.current);
+      pressTimer.current = null;
+    }
+  };
+
+  const startPress = (event: PointerEvent<HTMLDivElement>) => {
+    if (!onCycle || event.button !== 0) return;
+    if ((event.target as HTMLElement).closest(".scourge-tile-stepper")) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    longPressed.current = false;
+    clearPress();
+    pressTimer.current = window.setTimeout(() => {
+      longPressed.current = true;
+      activate(true);
+    }, 500);
+  };
+
   return (
     <div
       role="button"
@@ -272,7 +294,20 @@ function ScourgeTile({
       className={className}
       aria-pressed={lit}
       aria-label={`${droid.name}${status}`}
-      onClick={(event) => activate(resetFromEvent(event))}
+      onPointerDown={startPress}
+      onPointerUp={clearPress}
+      onPointerCancel={clearPress}
+      onContextMenu={(event) => {
+        if (onCycle) event.preventDefault();
+      }}
+      onClick={(event) => {
+        if (longPressed.current) {
+          event.preventDefault();
+          longPressed.current = false;
+          return;
+        }
+        activate(resetFromEvent(event));
+      }}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
