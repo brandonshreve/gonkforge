@@ -755,6 +755,14 @@ td.num { text-align: right; }
   justify-content: center;
   gap: 6px;
 }
+.scourge-cycle-hint {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #ddd6fe;
+  font-size: 0.78rem;
+  text-align: center;
+}
 .scourge-tool {
   min-height: 30px;
   padding: 4px 9px;
@@ -823,8 +831,7 @@ td.num { text-align: right; }
   place-items: center;
 }
 .scourge-tile-art img,
-.scourge-tile-sil,
-.scourge-fallback {
+.scourge-tile-sil {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -848,12 +855,6 @@ td.num { text-align: right; }
   filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.75));
   transition: opacity 140ms ease, filter 140ms ease;
 }
-.scourge-fallback {
-  fill: var(--scourge-sil);
-}
-.scourge-fallback circle {
-  fill: #1a1630;
-}
 @media (hover: hover) and (pointer: fine) {
   .scourge-tile:hover:not(.is-empty) {
     background: rgb(88 28 135 / 18%);
@@ -861,9 +862,6 @@ td.num { text-align: right; }
   .scourge-tile:hover:not(.is-on) .scourge-tile-sil {
     background: linear-gradient(180deg, #8a8474, #5c5a68);
     opacity: 1;
-  }
-  .scourge-tile:hover:not(.is-on) .scourge-fallback {
-    fill: #8a8474;
   }
 }
 .scourge-tile.is-on .scourge-tile-sil {
@@ -890,12 +888,26 @@ td.num { text-align: right; }
   mix-blend-mode: color;
   pointer-events: none;
 }
-.scourge-tile.is-on .scourge-fallback {
-  fill: #e879f9;
-  filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.75));
+.scourge-tile.is-base .scourge-tile-art {
+  box-shadow: 0 0 0 2px rgb(251 191 36 / 85%), 0 0 18px rgb(251 191 36 / 38%);
 }
-.scourge-tile.is-on .scourge-fallback circle {
-  fill: #3b0764;
+.scourge-tile-base {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  min-width: 22px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1c1003;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 0 0 10px rgb(245 158 11 / 55%);
+}
+.scourge-tile.is-base .scourge-tile-name {
+  color: #fde68a;
+  text-shadow: 0 0 10px rgb(251 191 36 / 55%);
 }
 .scourge-tile-name {
   max-width: 100%;

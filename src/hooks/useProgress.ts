@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ProgressState } from "../lib/codec";
+import { nextPlannerMark } from "../lib/plannerMark";
 import { loadProgress, saveProgress } from "../lib/storage";
 
 export function useProgress() {
@@ -45,11 +46,40 @@ export function useProgress() {
     setState((prev) => ({ ...prev, inventory: {} }));
   }, []);
 
+  const cycleMark = useCallback((slug: string, reset = false) => {
+    setState((prev) => {
+      const next = nextPlannerMark(prev.dexOwned.includes(slug), prev.inventory[slug] ?? 0, reset);
+      const inventory = { ...prev.inventory };
+      if (next.count <= 0) delete inventory[slug];
+      else inventory[slug] = next.count;
+      const dexOwned = next.inDex
+        ? prev.dexOwned.includes(slug)
+          ? prev.dexOwned
+          : [...prev.dexOwned, slug]
+        : prev.dexOwned.filter((owned) => owned !== slug);
+      return { ...prev, dexOwned, inventory };
+    });
+  }, []);
+
+  const resetMarks = useCallback((slugs?: string[]) => {
+    setState((prev) => {
+      if (!slugs) return { ...prev, dexOwned: [], inventory: {} };
+      const drop = new Set(slugs);
+      const inventory = { ...prev.inventory };
+      for (const slug of drop) delete inventory[slug];
+      return {
+        ...prev,
+        dexOwned: prev.dexOwned.filter((slug) => !drop.has(slug)),
+        inventory,
+      };
+    });
+  }, []);
+
   const replaceAll = useCallback((next: ProgressState) => {
     setState(next);
   }, []);
 
-  return { ...state, setTier, toggleDex, setDexOwned, setCount, clearInventory, replaceAll };
+  return { ...state, setTier, toggleDex, setDexOwned, setCount, clearInventory, cycleMark, resetMarks, replaceAll };
 }
 
 export type ProgressController = ReturnType<typeof useProgress>;

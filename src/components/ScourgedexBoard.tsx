@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
 import { BOOK } from "../data/book";
 import {
   droidsOnPage,
@@ -8,17 +8,24 @@ import {
   SCOURGEDEX_PAGE_SIZE,
 } from "../data/scourgedex";
 import type { BookDroid } from "../data/types";
+import { plannerMarkOf } from "../lib/plannerMark";
 
 type PageNumber = 1 | 2 | 3 | 4 | 5;
 
 export function ScourgedexBoard({
   dexOwned,
+  inventory,
   onToggle,
+  onCycle,
   onSetOwned,
+  onResetSlugs,
 }: {
   dexOwned: string[];
+  inventory?: Record<string, number>;
   onToggle: (slug: string) => void;
+  onCycle?: (slug: string, reset?: boolean) => void;
   onSetOwned: (next: string[] | ((prev: string[]) => string[])) => void;
+  onResetSlugs?: (slugs: string[]) => void;
 }) {
   const [page, setPage] = useState<PageNumber>(1);
   const [allPages, setAllPages] = useState(false);
@@ -26,9 +33,15 @@ export function ScourgedexBoard({
   const owned = useMemo(() => new Set(dexOwned), [dexOwned]);
   const submitted = BOOK.filter((droid) => owned.has(droid.slug)).length;
   const pages = allPages ? ([1, 2, 3, 4, 5] as PageNumber[]) : [page];
+  const cycleMode = Boolean(onCycle);
 
   const setPageOwned = (ownedOnPage: boolean) => {
-    const slugs = new Set(droidsOnPage(page).map((droid) => droid.slug));
+    const slugs = droidsOnPage(page).map((droid) => droid.slug);
+    if (!ownedOnPage && onResetSlugs) {
+      onResetSlugs(slugs);
+      return;
+    }
+    const slugSet = new Set(slugs);
     onSetOwned((prev) => {
       if (ownedOnPage) {
         const next = [...prev];
@@ -37,7 +50,7 @@ export function ScourgedexBoard({
         }
         return next;
       }
-      return prev.filter((slug) => !slugs.has(slug));
+      return prev.filter((slug) => !slugSet.has(slug));
     });
   };
 
@@ -123,15 +136,23 @@ export function ScourgedexBoard({
         </button>
       </div>
 
+      {cycleMode ? (
+        <p className="scourge-cycle-hint">
+          Click once for Scourgedex, again for in base, a third time or Shift-click to reset.
+        </p>
+      ) : null}
+
       <div className="scourge-pages">
         {pages.map((pageNumber) => (
           <ScourgePage
             key={pageNumber}
             page={pageNumber}
             owned={owned}
+            inventory={inventory}
             fusionOnly={fusionOnly}
             showCaption={allPages}
             onToggle={onToggle}
+            onCycle={onCycle}
           />
         ))}
       </div>
@@ -142,15 +163,19 @@ export function ScourgedexBoard({
 function ScourgePage({
   page,
   owned,
+  inventory,
   fusionOnly,
   showCaption,
   onToggle,
+  onCycle,
 }: {
   page: PageNumber;
   owned: Set<string>;
+  inventory?: Record<string, number>;
   fusionOnly: boolean;
   showCaption: boolean;
   onToggle: (slug: string) => void;
+  onCycle?: (slug: string, reset?: boolean) => void;
 }) {
   const droids = droidsOnPage(page);
   const slots: (BookDroid | null)[] = [...droids];
@@ -170,9 +195,11 @@ function ScourgePage({
               key={droid.slug}
               droid={droid}
               selected={owned.has(droid.slug)}
+              count={inventory?.[droid.slug] ?? 0}
               fusionRelevant={isFusionRelevant(droid.slug)}
               dimUnrelated={fusionOnly && !isFusionRelevant(droid.slug)}
               onToggle={onToggle}
+              onCycle={onCycle}
             />
           ) : (
             <div key={`empty-${page}-${index}`} className="scourge-tile is-empty" aria-hidden="true" />
@@ -186,72 +213,69 @@ function ScourgePage({
 function ScourgeTile({
   droid,
   selected,
+  count,
   fusionRelevant,
   dimUnrelated,
   onToggle,
+  onCycle,
 }: {
   droid: BookDroid;
   selected: boolean;
+  count: number;
   fusionRelevant: boolean;
   dimUnrelated: boolean;
   onToggle: (slug: string) => void;
+  onCycle?: (slug: string, reset?: boolean) => void;
 }) {
-  const [failed, setFailed] = useState(false);
-  const pictured = droid.hasPicture && !failed;
+  const mark = plannerMarkOf(selected, count);
+  const lit = mark !== "empty";
   const className = [
     "scourge-tile",
-    selected ? "is-on" : "",
+    lit ? "is-on" : "",
+    mark === "base" ? "is-base" : "",
     fusionRelevant ? "is-relevant" : "",
     dimUnrelated ? "is-muted" : "",
   ]
     .filter(Boolean)
     .join(" ");
 
+  const status =
+    mark === "base"
+      ? `, submitted to Scourgedex, ${count} in base`
+      : mark === "dex"
+        ? ", submitted to Scourgedex"
+        : ", not submitted";
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (onCycle) {
+      onCycle(droid.slug, event.shiftKey || event.altKey || event.metaKey || event.ctrlKey);
+      return;
+    }
+    onToggle(droid.slug);
+  };
+
   return (
     <button
       type="button"
       className={className}
-      aria-pressed={selected}
-      aria-label={`${droid.name}${selected ? ", submitted to Scourgedex" : ", not submitted"}`}
-      onClick={() => onToggle(droid.slug)}
+      aria-pressed={lit}
+      aria-label={`${droid.name}${status}`}
+      onClick={handleClick}
     >
       <span className="scourge-tile-art">
-        {pictured ? (
-          <>
-            <span
-              className="scourge-tile-sil"
-              style={{ ["--portrait" as string]: `url("/droids/${droid.slug}.png")` }}
-            />
-            <img
-              src={`/droids/${droid.slug}.png`}
-              alt=""
-              width={96}
-              height={96}
-              decoding="async"
-              onError={() => setFailed(true)}
-            />
-          </>
-        ) : (
-          <FallbackSilhouette />
-        )}
+        <span
+          className="scourge-tile-sil"
+          style={{ ["--portrait" as string]: `url("/droids/${droid.slug}.png")` }}
+        />
+        <img src={`/droids/${droid.slug}.png`} alt="" width={96} height={96} decoding="async" />
+        {mark === "base" ? (
+          <span className="scourge-tile-base" aria-hidden="true">
+            {count}×
+          </span>
+        ) : null}
       </span>
       {fusionRelevant ? <span className="scourge-tile-dot" aria-hidden="true" /> : null}
       <span className="scourge-tile-name">{droid.name}</span>
     </button>
-  );
-}
-
-function FallbackSilhouette() {
-  return (
-    <svg className="scourge-fallback" viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="18" y="10" width="28" height="20" rx="6" />
-      <circle cx="26" cy="20" r="3.2" />
-      <circle cx="38" cy="20" r="3.2" />
-      <rect x="22" y="32" width="20" height="16" rx="4" />
-      <rect x="14" y="34" width="7" height="12" rx="2.5" />
-      <rect x="43" y="34" width="7" height="12" rx="2.5" />
-      <rect x="24" y="49" width="6" height="8" rx="2" />
-      <rect x="34" y="49" width="6" height="8" rx="2" />
-    </svg>
   );
 }

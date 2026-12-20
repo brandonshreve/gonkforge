@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
 import { BOOK } from "../data/book";
 import { INGREDIENTS } from "../data/ingredients";
-import { DISPLAY_NAME, FUSION_SLUGS, INGREDIENT_SLUGS, NAME_LOOKUP, RARITY_OPTIONS } from "../data/lookups";
+import { DISPLAY_NAME, FUSION_SLUGS, INGREDIENT_SLUGS, NAME_LOOKUP } from "../data/lookups";
 import { PAGE_COPY } from "../data/nav";
-import type { IngredientInfo, RarityFilter, TargetScope } from "../data/types";
+import type { TargetScope } from "../data/types";
 import type { ProgressController } from "../hooks/useProgress";
 import { normalize } from "../lib/normalize";
 import { parseDroidList } from "../lib/parse";
 import { planCrafts, type CraftPlan, type ExtraPlan, type PlanSlot } from "../lib/planner";
 import { rankPreservationTargets, type PreservationTarget } from "../lib/ranking";
-import { Button, Note, Section, Segmented, SelectField, StepButton, TextInput } from "./Controls";
+import { Button, Note, Section, Segmented, TextInput } from "./Controls";
 import { DroidPortrait } from "./DroidPortrait";
 import { MetricCard, MetricGrid } from "./MetricCard";
 import { PageHeader } from "./PageHeader";
@@ -21,11 +21,9 @@ const SCOPE_OPTIONS: { value: TargetScope; label: string }[] = [
 ];
 
 export function PlannerTab({ progress }: { progress: ProgressController }) {
-  const { droidex, dexOwned, inventory, toggleDex, setDexOwned, setCount, clearInventory } = progress;
+  const { droidex, dexOwned, inventory, toggleDex, setDexOwned, setCount, cycleMark, resetMarks } = progress;
   const [pasteText, setPasteText] = useState("");
   const [pasteNote, setPasteNote] = useState("");
-  const [pickerQuery, setPickerQuery] = useState("");
-  const [pickerRarity, setPickerRarity] = useState<RarityFilter>("All");
   const [dexOpen, setDexOpen] = useState(true);
   const [dexPaste, setDexPaste] = useState("");
   const [dexNote, setDexNote] = useState("");
@@ -35,18 +33,14 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
   const dexFusions = FUSION_SLUGS.filter((slug) => dexOwned.includes(slug));
   const dexIngredients = INGREDIENT_SLUGS.filter((slug) => dexOwned.includes(slug));
   const selected = INGREDIENTS.filter((ingredient) => (inventory[ingredient.slug] ?? 0) > 0);
+  const inBase = BOOK.filter((droid) => (inventory[droid.slug] ?? 0) > 0);
   const totalSelected = selected.reduce((sum, ingredient) => sum + (inventory[ingredient.slug] ?? 0), 0);
+  const baseCopies = inBase.reduce((sum, droid) => sum + (inventory[droid.slug] ?? 0), 0);
   const effectiveScope: TargetScope = targetScope === "auto" ? (totalSelected > 0 ? "inventory" : "all") : targetScope;
   const targets = useMemo(
     () => rankPreservationTargets(dexOwned, inventory, effectiveScope),
     [dexOwned, inventory, effectiveScope],
   );
-  const pickerList = INGREDIENTS.filter(
-    (ingredient) =>
-      (pickerRarity === "All" || ingredient.rarity === pickerRarity) &&
-      (normalize(pickerQuery) === "" || normalize(ingredient.name).includes(normalize(pickerQuery))),
-  );
-
   const markDex = (slug: string) => {
     setDexOwned((prev) => (prev.includes(slug) ? prev : [...prev, slug]));
   };
@@ -77,15 +71,26 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
 
   const addPasted = () => {
     const parsed = parseDroidList(pasteText);
-    const keys = Object.keys(parsed.counts);
+    const counts = { ...parsed.counts };
+    for (const name of [...parsed.fusionOnly, ...parsed.bookOnly]) {
+      const slug = NAME_LOOKUP[normalize(name)];
+      if (slug) counts[slug] = (counts[slug] ?? 0) + 1;
+    }
+    const keys = Object.keys(counts);
     if (keys.length > 0) {
-      for (const key of keys) setCount(key, (inventory[key] ?? 0) + parsed.counts[key]);
+      for (const key of keys) setCount(key, (inventory[key] ?? 0) + counts[key]);
+      setDexOwned((prev) => {
+        const next = [...prev];
+        for (const slug of keys) {
+          if (!next.includes(slug)) next.push(slug);
+        }
+        return next;
+      });
       setPasteText("");
     }
     const notes: string[] = [];
+    if (keys.length > 0) notes.push(`Marked ${keys.length} in base.`);
     if (parsed.unknown.length > 0) notes.push(`Not recognized: ${parsed.unknown.join(", ")}`);
-    if (parsed.fusionOnly.length > 0) notes.push(`Fusion droids aren't recipe ingredients, so they were skipped: ${parsed.fusionOnly.join(", ")}`);
-    if (parsed.bookOnly.length > 0) notes.push(`These droids aren't recipe ingredients, so they were skipped: ${parsed.bookOnly.join(", ")}`);
     if (keys.length === 0 && notes.length === 0) notes.push("Type or paste droid names first.");
     setPasteNote(notes.join(" · "));
   };
@@ -108,17 +113,25 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
         <MetricCard label="Craftable Now" value={`${plan.recommended.length}`} hint="Optimal fusions from inventory" />
         <MetricCard label="Scourge On Hand" value={`${totalSelected}`} hint="Selected ingredient copies" />
       </MetricGrid>
-      <Section heading="Step 1 — Already in My Scourgedex">
+      <Section heading="Step 1 — Scourgedex and Base">
         <div className="split-head">
           <p>
             Scourgedex: {dexFusions.length}/28 Fusions · {dexIngredients.length}/38 Ingredients marked
+            {baseCopies > 0 ? ` · ${baseCopies} in base` : ""}
           </p>
           <Button label={dexOpen ? "Collapse" : "Expand"} quiet onClick={() => setDexOpen((open) => !open)} />
         </div>
         {dexOpen ? (
           <div className="stack">
-            <p>Tap the in-game Scourgedex board to match your screen. Submitted droids light up in Scourge purple. Fusions you mark are left out of the craft suggestions.</p>
-            <ScourgedexBoard dexOwned={dexOwned} onToggle={toggleDex} onSetOwned={setDexOwned} />
+            <p>Tap a droid once to mark it in your Scourgedex, again to mark it in your base, and a third time to reset it. Submitted droids light up in Scourge purple. Droids in your base keep the full picture and show a count. Fusions you mark are left out of the craft suggestions.</p>
+            <ScourgedexBoard
+              dexOwned={dexOwned}
+              inventory={inventory}
+              onToggle={toggleDex}
+              onCycle={cycleMark}
+              onSetOwned={setDexOwned}
+              onResetSlugs={resetMarks}
+            />
             <form
               className="paste-row"
               onSubmit={(event) => {
@@ -130,6 +143,35 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
               <Button label="Mark in Dex" type="submit" />
             </form>
             {dexNote !== "" ? <Note>{dexNote}</Note> : null}
+            <form
+              className="paste-row"
+              onSubmit={(event) => {
+                event.preventDefault();
+                addPasted();
+              }}
+            >
+              <TextInput
+                label="Type / Paste Base List"
+                value={pasteText}
+                onChange={setPasteText}
+                placeholder="e.g. 2x A-LT, PZ, MPH, Senate Hovercam"
+              />
+              <Button label="Mark in Base" type="submit" />
+            </form>
+            {pasteNote !== "" ? <Note>{pasteNote}</Note> : null}
+            {inBase.length > 0 ? (
+              <div className="chips">
+                <span>In base ({baseCopies}):</span>
+                {inBase.map((droid) => (
+                  <span key={droid.slug} className="chip">
+                    {inventory[droid.slug]}× {droid.name}
+                    <button type="button" aria-label={`Remove ${droid.name}`} onClick={() => setCount(droid.slug, 0)}>
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            ) : null}
             <div className="button-row">
               <Button
                 label="Mark all ingredients in Dex"
@@ -141,67 +183,15 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
                 quiet
                 onClick={() => setDexOwned((prev) => [...prev.filter((slug) => !FUSION_SLUGS.includes(slug)), ...FUSION_SLUGS])}
               />
-              <Button label="Clear Dex" quiet onClick={() => setDexOwned([])} />
+              <Button label="Clear Dex" quiet onClick={() => resetMarks()} />
             </div>
-          </div>
-        ) : null}
-      </Section>
-
-      <Section heading="Step 2 — Scourge Droids I Currently Have (Inventory)">
-        <p>Add the Scourge droids you have, by typing a list or tapping them below. Each craft needs just 1 Scourge part in the left slot; the other two parts can be Stellar or Kyber.</p>
-        <form
-          className="paste-row"
-          onSubmit={(event) => {
-            event.preventDefault();
-            addPasted();
-          }}
-        >
-          <TextInput
-            label="Type or paste your Scourge droids"
-            value={pasteText}
-            onChange={setPasteText}
-            placeholder="e.g. 2x A-LT, PZ, MPH, Senate Hovercam"
-          />
-          <Button label="Add" type="submit" />
-        </form>
-        {pasteNote !== "" ? <Note>{pasteNote}</Note> : null}
-        {selected.length > 0 ? (
-          <div className="chips">
-            <span>Your Selected Scourge Droids ({totalSelected}):</span>
-            {selected.map((ingredient) => (
-              <span key={ingredient.slug} className="chip">
-                {inventory[ingredient.slug]}× {ingredient.name}
-                <button type="button" aria-label={`Remove ${ingredient.name}`} onClick={() => setCount(ingredient.slug, 0)}>
-                  ×
-                </button>
-              </span>
-            ))}
-            <Button label="Clear all" quiet onClick={clearInventory} />
-          </div>
-        ) : null}
-        <div className="toolbar">
-          <TextInput label="Find a droid" value={pickerQuery} onChange={setPickerQuery} placeholder="Search ingredient droids" />
-          <SelectField label="Rarity" value={pickerRarity} options={RARITY_OPTIONS} onChange={setPickerRarity} />
-        </div>
-        {pickerList.length > 0 ? (
-          <div className="card-grid card-grid--dex">
-            {pickerList.map((ingredient) => (
-              <PickerCard
-                key={ingredient.slug}
-                ingredient={ingredient}
-                count={inventory[ingredient.slug] ?? 0}
-                onToggle={() => setCount(ingredient.slug, (inventory[ingredient.slug] ?? 0) > 0 ? 0 : 1)}
-                onDec={() => setCount(ingredient.slug, (inventory[ingredient.slug] ?? 0) - 1)}
-                onInc={() => setCount(ingredient.slug, (inventory[ingredient.slug] ?? 0) + 1)}
-              />
-            ))}
           </div>
         ) : null}
       </Section>
 
       <Section heading="Step 2 — Optimal Crafts">
         {totalSelected === 0 ? (
-          <p>Select or type the Scourge droids you have above to map your optimal fusions.</p>
+          <p>Click a Scourge ingredient twice on the board, or paste the droids in your base, to map your optimal fusions.</p>
         ) : plan.recommended.length > 0 ? (
           <div className="stack">
             {plan.recommended.map((craft) => (
@@ -271,37 +261,6 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
         )}
       </Section>
     </>
-  );
-}
-
-function PickerCard({
-  ingredient,
-  count,
-  onToggle,
-  onDec,
-  onInc,
-}: {
-  ingredient: IngredientInfo;
-  count: number;
-  onToggle: () => void;
-  onDec: () => void;
-  onInc: () => void;
-}) {
-  const selected = count > 0;
-  return (
-    <div className={selected ? "picker is-on" : "picker"}>
-      <button type="button" className="picker-hit" aria-pressed={selected} onClick={onToggle}>
-        <DroidPortrait slug={ingredient.slug} name={ingredient.name} rarity={ingredient.rarity} />
-        <span className="kicker">{ingredient.rarity}</span>
-      </button>
-      {selected ? (
-        <div className="stepper">
-          <StepButton label="−" onClick={onDec} />
-          <span className="count is-hot">{count}×</span>
-          <StepButton label="+" onClick={onInc} />
-        </div>
-      ) : null}
-    </div>
   );
 }
 
