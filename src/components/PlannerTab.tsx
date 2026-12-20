@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { BOOK } from "../data/book";
 import { INGREDIENTS } from "../data/ingredients";
-import { DEX_DROIDS, DISPLAY_NAME, FUSION_SLUGS, INGREDIENT_SLUGS, NAME_LOOKUP, RARITY_OPTIONS } from "../data/lookups";
+import { DISPLAY_NAME, FUSION_SLUGS, INGREDIENT_SLUGS, NAME_LOOKUP, RARITY_OPTIONS } from "../data/lookups";
 import { PAGE_COPY } from "../data/nav";
-import type { DexKindFilter, IngredientInfo, RarityFilter, TargetScope } from "../data/types";
+import type { IngredientInfo, RarityFilter, TargetScope } from "../data/types";
 import type { ProgressController } from "../hooks/useProgress";
 import { normalize } from "../lib/normalize";
 import { parseDroidList } from "../lib/parse";
@@ -13,12 +13,7 @@ import { Button, Note, Section, Segmented, SelectField, StepButton, TextInput } 
 import { DroidPortrait } from "./DroidPortrait";
 import { MetricCard, MetricGrid } from "./MetricCard";
 import { PageHeader } from "./PageHeader";
-
-const KIND_OPTIONS: { value: DexKindFilter; label: string }[] = [
-  { value: "All", label: "All (66)" },
-  { value: "Fusion", label: "Fusion Droids (28)" },
-  { value: "Ingredient", label: "Ingredients (38)" },
-];
+import { ScourgedexBoard } from "./ScourgedexBoard";
 
 const SCOPE_OPTIONS: { value: TargetScope; label: string }[] = [
   { value: "inventory", label: "My Current Scourge Inventory" },
@@ -32,9 +27,6 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
   const [pickerQuery, setPickerQuery] = useState("");
   const [pickerRarity, setPickerRarity] = useState<RarityFilter>("All");
   const [dexOpen, setDexOpen] = useState(true);
-  const [dexKind, setDexKind] = useState<DexKindFilter>("All");
-  const [dexRarity, setDexRarity] = useState<RarityFilter>("All");
-  const [dexQuery, setDexQuery] = useState("");
   const [dexPaste, setDexPaste] = useState("");
   const [dexNote, setDexNote] = useState("");
   const [targetScope, setTargetScope] = useState<TargetScope | "auto">("auto");
@@ -42,12 +34,6 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
   const plan = useMemo(() => planCrafts(inventory, dexOwned, dexOwned), [inventory, dexOwned]);
   const dexFusions = FUSION_SLUGS.filter((slug) => dexOwned.includes(slug));
   const dexIngredients = INGREDIENT_SLUGS.filter((slug) => dexOwned.includes(slug));
-  const dexList = DEX_DROIDS.filter(
-    (droid) =>
-      (dexKind === "All" || droid.kind === dexKind) &&
-      (dexRarity === "All" || droid.rarity === dexRarity) &&
-      (normalize(dexQuery) === "" || normalize(droid.name).includes(normalize(dexQuery))),
-  );
   const selected = INGREDIENTS.filter((ingredient) => (inventory[ingredient.slug] ?? 0) > 0);
   const totalSelected = selected.reduce((sum, ingredient) => sum + (inventory[ingredient.slug] ?? 0), 0);
   const effectiveScope: TargetScope = targetScope === "auto" ? (totalSelected > 0 ? "inventory" : "all") : targetScope;
@@ -68,7 +54,7 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
   const addDexPasted = () => {
     const parsed = parseDroidList(dexPaste);
     const found = [...Object.keys(parsed.counts)];
-    for (const name of parsed.fusionOnly) {
+    for (const name of [...parsed.fusionOnly, ...parsed.bookOnly]) {
       const slug = NAME_LOOKUP[normalize(name)];
       if (slug && !found.includes(slug)) found.push(slug);
     }
@@ -99,6 +85,7 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
     const notes: string[] = [];
     if (parsed.unknown.length > 0) notes.push(`Not recognized: ${parsed.unknown.join(", ")}`);
     if (parsed.fusionOnly.length > 0) notes.push(`Fusion droids aren't recipe ingredients, so they were skipped: ${parsed.fusionOnly.join(", ")}`);
+    if (parsed.bookOnly.length > 0) notes.push(`These droids aren't recipe ingredients, so they were skipped: ${parsed.bookOnly.join(", ")}`);
     if (keys.length === 0 && notes.length === 0) notes.push("Type or paste droid names first.");
     setPasteNote(notes.join(" · "));
   };
@@ -130,7 +117,8 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
         </div>
         {dexOpen ? (
           <div className="stack">
-            <p>Check off every Scourge droid you have already submitted to your Scourgedex. Fusions you mark are left out of the craft suggestions.</p>
+            <p>Tap the in-game Scourgedex board to match your screen. Submitted droids light up in Scourge purple. Fusions you mark are left out of the craft suggestions.</p>
+            <ScourgedexBoard dexOwned={dexOwned} onToggle={toggleDex} onSetOwned={setDexOwned} />
             <form
               className="paste-row"
               onSubmit={(event) => {
@@ -155,33 +143,6 @@ export function PlannerTab({ progress }: { progress: ProgressController }) {
               />
               <Button label="Clear Dex" quiet onClick={() => setDexOwned([])} />
             </div>
-            <div className="toolbar">
-              <Segmented label="Dex kind" value={dexKind} options={KIND_OPTIONS} onChange={setDexKind} />
-              <TextInput label="Search Dex" value={dexQuery} onChange={setDexQuery} placeholder="Search all 66 droids" />
-              <SelectField label="Rarity" value={dexRarity} options={RARITY_OPTIONS} onChange={setDexRarity} />
-            </div>
-            {dexList.length > 0 ? (
-              <div className="card-grid card-grid--dex">
-                {dexList.map((droid) => {
-                  const checked = dexOwned.includes(droid.slug);
-                  return (
-                    <button
-                      key={droid.slug}
-                      type="button"
-                      className={checked ? "dex-card is-on" : "dex-card"}
-                      aria-pressed={checked}
-                      onClick={() => toggleDex(droid.slug)}
-                    >
-                      <DroidPortrait slug={droid.slug} name={droid.name} rarity={droid.rarity} />
-                      <span className="kicker">
-                        {droid.rarity} · {droid.kind}
-                      </span>
-                      <span className={checked ? "mark is-on" : "mark"}>{checked ? "✓ In Dex" : "Not in Dex"}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
           </div>
         ) : null}
       </Section>

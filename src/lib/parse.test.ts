@@ -45,6 +45,15 @@ describe("parseDroidList", () => {
     expect(parsed.counts).toEqual({ mouse: 1 });
     expect(parsed.fusionOnly).toEqual(["KL-NK"]);
     expect(parsed.unknown).toEqual(["NotADroid"]);
+    expect(parsed.bookOnly).toEqual([]);
+  });
+
+  it("recognizes book droids that are neither ingredients nor fusions", () => {
+    const parsed = parseDroidList("R3, DRK-1 Probe, Mouse");
+    expect(parsed.counts).toEqual({ mouse: 1 });
+    expect(parsed.fusionOnly).toEqual([]);
+    expect(parsed.bookOnly).toEqual(["R3", "DRK-1 Probe"]);
+    expect(parsed.unknown).toEqual([]);
   });
 
   it("reports an empty paste as nothing found", () => {
@@ -52,5 +61,6 @@ describe("parseDroidList", () => {
     expect(parsed.counts).toEqual({});
     expect(parsed.unknown).toEqual([]);
     expect(parsed.fusionOnly).toEqual([]);
+    expect(parsed.bookOnly).toEqual([]);
   });
 });

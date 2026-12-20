@@ -26,10 +26,15 @@ export const FUSION_SLUGS: string[] = RECIPES.map((recipe) => recipe.slug);
 export const INGREDIENT_SLUGS: string[] = INGREDIENTS.map((ingredient) => ingredient.slug);
 
 export const DISPLAY_NAME: Record<string, string> = {};
+for (const droid of BOOK) DISPLAY_NAME[droid.slug] = droid.name;
 for (const ingredient of INGREDIENTS) DISPLAY_NAME[ingredient.slug] = ingredient.name;
 for (const recipe of RECIPES) DISPLAY_NAME[recipe.slug] = recipe.name;
 
 export const NAME_LOOKUP: Record<string, string> = {};
+for (const droid of BOOK) {
+  NAME_LOOKUP[normalize(droid.name)] = droid.slug;
+  NAME_LOOKUP[normalize(droid.slug)] = droid.slug;
+}
 for (const ingredient of INGREDIENTS) {
   NAME_LOOKUP[normalize(ingredient.name)] = ingredient.slug;
   NAME_LOOKUP[normalize(ingredient.slug)] = ingredient.slug;

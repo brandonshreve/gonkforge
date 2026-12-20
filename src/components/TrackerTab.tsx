@@ -10,6 +10,7 @@ import { DroidPortrait } from "./DroidPortrait";
 import { MetricCard, MetricGrid } from "./MetricCard";
 import { PageHeader } from "./PageHeader";
 import { ProgressCode } from "./ProgressCode";
+import { ScourgedexBoard } from "./ScourgedexBoard";
 
 const PAGE_OPTIONS: { value: PageFilter; label: string }[] = [
   { value: "All", label: "All pages" },
@@ -34,8 +35,14 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: "on-hand", label: "On Hand" },
 ];
 
+const VIEW_OPTIONS: { value: "table" | "scourgedex"; label: string }[] = [
+  { value: "table", label: "Table View" },
+  { value: "scourgedex", label: "In-Game Scourgedex" },
+];
+
 export function TrackerTab({ progress }: { progress: ProgressController }) {
-  const { droidex, dexOwned, inventory, setTier, toggleDex, setCount } = progress;
+  const { droidex, dexOwned, inventory, setTier, toggleDex, setDexOwned, setCount } = progress;
+  const [view, setView] = useState<"table" | "scourgedex">("table");
   const [bookPage, setBookPage] = useState<PageFilter>("All");
   const [bookRarity, setBookRarity] = useState<RarityFilter>("All");
   const [bookType, setBookType] = useState<TypeFilter>("All");
@@ -72,33 +79,40 @@ export function TrackerTab({ progress }: { progress: ProgressController }) {
     <Section heading="Droidex & Scourgedex Tracker">
       <p>All 101 droids in the in-game book order, pages 1/5 to 5/5. Scourgedex and Scourge-on-hand checkmarks are shared with the Scourge Craft Planner. Tiers, checkmarks, and counts save in this browser automatically.</p>
       <ProgressCode progress={progress} />
-      <div className="toolbar">
-        <Segmented label="Book page" value={bookPage} options={PAGE_OPTIONS} onChange={setBookPage} />
-        <Segmented label="Droid type" value={bookType} options={TYPE_OPTIONS} onChange={setBookType} />
-      </div>
-      <div className="toolbar">
-        <SelectField label="Rarity" value={bookRarity} options={RARITY_OPTIONS} onChange={setBookRarity} />
-        <Segmented label="Collection status" value={bookStatus} options={STATUS_OPTIONS} onChange={setBookStatus} />
-        <TextInput label="Search" value={bookQuery} onChange={setBookQuery} placeholder="Search the 101 droids" />
-      </div>
-      {bookList.length > 0 ? (
-        <div className="card-grid card-grid--tracker">
-          {bookList.map((droid) => (
-            <TrackerCard
-              key={droid.slug}
-              droid={droid}
-              tier={droidex[droid.slug]}
-              inScourgedex={dexOwned.includes(droid.slug)}
-              onHand={inventory[droid.slug] ?? 0}
-              onTier={(tier) => setTier(droid.slug, tier)}
-              onToggleDroidex={() => setTier(droid.slug, droidex[droid.slug] === undefined ? 0 : null)}
-              onToggleScourgedex={() => toggleDex(droid.slug)}
-              onHandChange={(count) => setCount(droid.slug, count)}
-            />
-          ))}
-        </div>
+      <Segmented label="Tracker view" value={view} options={VIEW_OPTIONS} onChange={setView} />
+      {view === "scourgedex" ? (
+        <ScourgedexBoard dexOwned={dexOwned} onToggle={toggleDex} onSetOwned={setDexOwned} />
       ) : (
-        <p>No droids match these filters.</p>
+        <>
+          <div className="toolbar">
+            <Segmented label="Book page" value={bookPage} options={PAGE_OPTIONS} onChange={setBookPage} />
+            <Segmented label="Droid type" value={bookType} options={TYPE_OPTIONS} onChange={setBookType} />
+          </div>
+          <div className="toolbar">
+            <SelectField label="Rarity" value={bookRarity} options={RARITY_OPTIONS} onChange={setBookRarity} />
+            <Segmented label="Collection status" value={bookStatus} options={STATUS_OPTIONS} onChange={setBookStatus} />
+            <TextInput label="Search" value={bookQuery} onChange={setBookQuery} placeholder="Search the 101 droids" />
+          </div>
+          {bookList.length > 0 ? (
+            <div className="card-grid card-grid--tracker">
+              {bookList.map((droid) => (
+                <TrackerCard
+                  key={droid.slug}
+                  droid={droid}
+                  tier={droidex[droid.slug]}
+                  inScourgedex={dexOwned.includes(droid.slug)}
+                  onHand={inventory[droid.slug] ?? 0}
+                  onTier={(tier) => setTier(droid.slug, tier)}
+                  onToggleDroidex={() => setTier(droid.slug, droidex[droid.slug] === undefined ? 0 : null)}
+                  onToggleScourgedex={() => toggleDex(droid.slug)}
+                  onHandChange={(count) => setCount(droid.slug, count)}
+                />
+              ))}
+            </div>
+          ) : (
+            <p>No droids match these filters.</p>
+          )}
+        </>
       )}
     </Section>
     </>
