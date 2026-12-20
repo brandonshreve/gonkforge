@@ -15,8 +15,8 @@ describe("catalog", () => {
     expect(INGREDIENTS).toHaveLength(38);
     expect(BOOK).toHaveLength(101);
     expect(new Set(BOOK.map((droid) => droid.slug)).size).toBe(101);
-    expect(BOOK.filter((droid) => droid.hasPicture)).toHaveLength(66);
-    expect(BOOK.filter((droid) => !droid.hasPicture)).toHaveLength(35);
+    expect(BOOK.filter((droid) => droid.hasPicture)).toHaveLength(101);
+    expect(BOOK.filter((droid) => !droid.hasPicture)).toHaveLength(0);
     const counts = [1, 2, 3, 4, 5].map((page) => BOOK.filter((droid) => droid.page === page).length);
     expect(counts).toEqual([21, 21, 21, 21, 17]);
   });
@@ -32,9 +32,10 @@ describe("catalog", () => {
     expect(new Set([...FUSION_SLUGS, ...INGREDIENT_SLUGS]).size).toBe(66);
   });
 
-  it("has an individual portrait for every pictured droid and none for the other 35", () => {
+  it("has an individual portrait for every Scourgedex droid", () => {
     for (const droid of BOOK) {
-      expect(existsSync(path.join(root, "public/droids", `${droid.slug}.png`))).toBe(droid.hasPicture);
+      expect(droid.hasPicture).toBe(true);
+      expect(existsSync(path.join(root, "public/droids", `${droid.slug}.png`))).toBe(true);
     }
   });
 });

@@ -56,7 +56,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Common",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 1,
@@ -74,7 +74,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Common",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 1,
@@ -110,7 +110,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Common",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 1,
@@ -173,7 +173,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 1,
@@ -182,7 +182,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 1,
@@ -200,7 +200,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -227,7 +227,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -254,7 +254,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -263,7 +263,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -272,7 +272,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -281,7 +281,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -299,7 +299,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Rare",
     "role": "Protocol",
     "type": "Protocol",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -317,7 +317,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -326,7 +326,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -335,7 +335,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -344,7 +344,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 2,
@@ -425,7 +425,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -434,7 +434,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -443,7 +443,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -506,7 +506,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -515,7 +515,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -524,7 +524,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -551,7 +551,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Epic",
     "role": "Protocol",
     "type": "Protocol",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -560,7 +560,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Legendary",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 3,
@@ -569,7 +569,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Legendary",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 4,
@@ -578,7 +578,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Legendary",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 4,
@@ -614,7 +614,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Legendary",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 4,
@@ -668,7 +668,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Legendary",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 4,
@@ -677,7 +677,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Legendary",
     "role": "Battle",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 4,
@@ -740,7 +740,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Mythic",
     "role": "Worker",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 4,
@@ -785,7 +785,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Mythic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 5,
@@ -794,7 +794,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Mythic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 5,
@@ -803,7 +803,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Mythic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 5,
@@ -812,7 +812,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Mythic",
     "role": "Astromech",
     "type": "Regular",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 5,
@@ -902,7 +902,7 @@ export const BOOK: BookDroid[] = [
     "rarity": "Mythic",
     "role": "Protocol",
     "type": "Protocol",
-    "hasPicture": false
+    "hasPicture": true
   },
   {
     "page": 5,

@@ -874,8 +874,8 @@ td.num { text-align: right; }
   filter:
     drop-shadow(0 0 10px rgba(217, 70, 239, 0.85))
     drop-shadow(0 0 18px rgba(168, 85, 247, 0.55))
-    saturate(1.25)
-    brightness(1.08);
+    saturate(1.15)
+    brightness(1.06);
 }
 .scourge-tile.is-on .scourge-tile-art {
   box-shadow: 0 0 0 1px rgb(232 121 249 / 70%), 0 0 18px rgb(217 70 239 / 42%);
@@ -886,7 +886,7 @@ td.num { text-align: right; }
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: linear-gradient(180deg, rgb(232 121 249 / 42%), rgb(126 34 206 / 48%));
+  background: linear-gradient(180deg, rgb(232 121 249 / 22%), rgb(126 34 206 / 26%));
   mix-blend-mode: color;
   pointer-events: none;
 }
