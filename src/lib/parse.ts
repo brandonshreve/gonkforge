@@ -1,16 +1,20 @@
-import { DISPLAY_NAME, INGREDIENT_BY_SLUG, NAME_LOOKUP } from "../data/lookups";
+import { DISPLAY_NAME, FUSION_SLUGS, INGREDIENT_BY_SLUG, NAME_LOOKUP } from "../data/lookups";
 import { normalize } from "./normalize";
+
+const FUSION_SET = new Set(FUSION_SLUGS);
 
 export interface ParsedList {
   counts: Record<string, number>;
   unknown: string[];
   fusionOnly: string[];
+  bookOnly: string[];
 }
 
 export function parseDroidList(text: string): ParsedList {
   const counts: Record<string, number> = {};
   const unknown: string[] = [];
   const fusionOnly: string[] = [];
+  const bookOnly: string[] = [];
   const cleaned = text.replace(/\bscourge[d]?\b/gi, " ");
   const segments = cleaned
     .split(/[,;\n\r/+&]+|\band\b/i)
@@ -19,7 +23,8 @@ export function parseDroidList(text: string): ParsedList {
 
   const addSlug = (slug: string, count: number) => {
     if (INGREDIENT_BY_SLUG[slug]) counts[slug] = (counts[slug] ?? 0) + count;
-    else fusionOnly.push(DISPLAY_NAME[slug] ?? slug);
+    else if (FUSION_SET.has(slug)) fusionOnly.push(DISPLAY_NAME[slug] ?? slug);
+    else bookOnly.push(DISPLAY_NAME[slug] ?? slug);
   };
 
   for (const segment of segments) {
@@ -81,5 +86,5 @@ export function parseDroidList(text: string): ParsedList {
     }
   }
 
-  return { counts, unknown, fusionOnly };
+  return { counts, unknown, fusionOnly, bookOnly };
 }
