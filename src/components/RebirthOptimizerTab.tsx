@@ -231,7 +231,7 @@ export function RebirthOptimizerTab() {
               const droid = BOOK_BY_SLUG[entry.slug];
               return (
                 <article key={entry.slug} className="keep-card">
-                  <DroidPortrait slug={entry.slug} name={entry.name} rarity={droid?.rarity} />
+                  <DroidPortrait slug={entry.slug} name={entry.name} rarity={droid?.rarity} showName={false} />
                   <div className="keep-card-copy">
                     <div className="target-title">
                       <strong>{entry.name}</strong>
@@ -263,7 +263,7 @@ export function RebirthOptimizerTab() {
               const droid = BOOK_BY_SLUG[entry.slug];
               return (
                 <article key={entry.slug} className="keep-card keep-card--sell">
-                  <DroidPortrait slug={entry.slug} name={entry.name} rarity={droid?.rarity} />
+                  <DroidPortrait slug={entry.slug} name={entry.name} rarity={droid?.rarity} showName={false} />
                   <div className="keep-card-copy">
                     <div className="target-title">
                       <strong>{entry.name}</strong>
@@ -294,7 +294,7 @@ export function RebirthOptimizerTab() {
               const droid = BOOK_BY_SLUG[entry.slug];
               return (
                 <article key={entry.slug} className="keep-card">
-                  <DroidPortrait slug={entry.slug} name={entry.name} rarity={droid?.rarity} />
+                  <DroidPortrait slug={entry.slug} name={entry.name} rarity={droid?.rarity} showName={false} />
                   <div className="keep-card-copy">
                     <strong>{entry.name}</strong>
                     <p className="need-ladder">Covers {entry.covered.map((part) => part.name).join(", ")}</p>
