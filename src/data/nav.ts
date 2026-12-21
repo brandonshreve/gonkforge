@@ -4,6 +4,7 @@ export type NavIcon =
   | "fusion"
   | "planner"
   | "tracker"
+  | "optimizer"
   | "credits"
   | "chips"
   | "nova"
@@ -30,6 +31,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: "fusion", label: "Fusion Recipes", icon: "fusion" },
       { id: "planner", label: "Scourge Craft Planner", icon: "planner" },
       { id: "tracker", label: "Dex Tracker", icon: "tracker" },
+      { id: "optimizer", label: "Rebirth Optimizer", icon: "optimizer" },
     ],
   },
   {
@@ -59,6 +61,10 @@ export const PAGE_COPY: Record<TabId, { title: string; subtitle: string }> = {
     title: "Dex Tracker",
     subtitle: "Track all 101 droids across Droidex, Scourgedex, and Scourge on hand.",
   },
+  optimizer: {
+    title: "Rebirth Path Optimizer",
+    subtitle: "Pick your path and rebirth, then keep the droids this horizon still needs and sell the ones that are finished.",
+  },
   credits: {
     title: "Credit Farming",
     subtitle: "Base layout, bay filling, and companion setup for credit income.",
@@ -81,7 +87,7 @@ export const PAGE_COPY: Record<TabId, { title: string; subtitle: string }> = {
   },
   rebirth: {
     title: "Rebirth & Crafting",
-    subtitle: "Rebirth timing, Super Rebirth payouts, and crafting speed rules.",
+    subtitle: "Rebirth timing, Super Rebirth payouts, crafting speed, and a link to the path optimizer.",
   },
   reputation: {
     title: "Reputation System",

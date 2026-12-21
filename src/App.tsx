@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { FusionTab } from "./components/FusionTab";
 import { GuideView } from "./components/GuideView";
 import { PlannerTab } from "./components/PlannerTab";
+import { RebirthOptimizerTab } from "./components/RebirthOptimizerTab";
 import { ReputationGuide } from "./components/ReputationGuide";
 import { Sidebar } from "./components/Sidebar";
 import { TrackerTab } from "./components/TrackerTab";
+import { Button, Callout, Section } from "./components/Controls";
 import { PAGE_COPY } from "./data/nav";
 import { GUIDES, type GuideTab } from "./data/strategy";
 import type { TabId } from "./data/types";
@@ -50,9 +52,21 @@ export default function App() {
           <div role="region" id="panel-planner" aria-label={PAGE_COPY.planner.title} hidden={tab !== "planner"}>
             <PlannerTab progress={progress} />
           </div>
+          <div role="region" id="panel-optimizer" aria-label={PAGE_COPY.optimizer.title} hidden={tab !== "optimizer"}>
+            <RebirthOptimizerTab />
+          </div>
           {(Object.keys(GUIDES) as GuideTab[]).map((id) => (
             <div key={id} role="region" id={`panel-${id}`} aria-label={PAGE_COPY[id].title} hidden={tab !== id}>
               <GuideView tab={id} sections={GUIDES[id]} />
+              {id === "rebirth" ? (
+                <Section heading="Rebirth Path Optimizer">
+                  <Callout lead="Keep the right droids">
+                    Each Super Rebirth moves you to the next path (1 → 2 → 3 → 4 → 5 → 6 → 1). Open the
+                    optimizer to see the exact keep and sell list for your path, current rebirth, and horizon.
+                  </Callout>
+                  <Button label="Open Rebirth Optimizer" onClick={() => selectTab("optimizer")} />
+                </Section>
+              ) : null}
             </div>
           ))}
           <div role="region" id="panel-reputation" aria-label={PAGE_COPY.reputation.title} hidden={tab !== "reputation"}>
@@ -61,7 +75,7 @@ export default function App() {
         </main>
 
         <footer>
-          <p>Checked against Droidex (v1.41–v1.43.0), DroidIndex and Droid Tycoon Helper (v1.42). Reputation System data is from v1.43.0. Droid pictures from Droidex and DroidIndex.</p>
+          <p>Checked against Droidex (v1.41–v1.43.0), DroidIndex and Droid Tycoon Helper (v1.42–v1.43). Rebirth path tables and Reputation System data are from v1.43. Droid pictures from Droidex and DroidIndex.</p>
         </footer>
       </div>
     </div>

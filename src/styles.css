@@ -1053,6 +1053,96 @@ td.num { text-align: right; }
   opacity: 0.55;
 }
 
+.optimizer-controls,
+.optimizer-table-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+.optimizer-controls .segmented,
+.optimizer-table-tools .segmented { width: 100%; }
+.next-rebirth-row,
+.roadmap-droids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.req-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-sunken);
+}
+.req-chip .portrait { width: auto; }
+.req-chip .portrait-frame { width: 40px; height: 40px; border-radius: 10px; }
+.req-chip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.req-chip-copy strong { font-size: 0.84rem; }
+.req-tier {
+  display: inline-flex;
+  width: fit-content;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+.req-tier--gold { background: #fffbeb; color: #b45309; }
+.req-tier--diamond { background: #eff6ff; color: #1d4ed8; }
+.req-tier--rainbow { background: #f5f3ff; color: #6d28d9; }
+.req-tier--beskar { background: #f3f4f6; color: #374151; }
+.req-tier--galactic { background: #eef2ff; color: #4338ca; }
+.req-tier--stellar { background: #fff1f2; color: #be123c; }
+.req-tier--kyber,
+.req-tier--blue-kyber,
+.req-tier--purple-kyber,
+.req-tier--yellow-kyber { background: #ecfdf5; color: #047857; }
+:root[data-theme="dark"] .req-tier--gold { background: #2a2114; color: #fbbf24; }
+:root[data-theme="dark"] .req-tier--diamond { background: #172033; color: #93c5fd; }
+:root[data-theme="dark"] .req-tier--rainbow { background: #221b33; color: #c4b5fd; }
+:root[data-theme="dark"] .req-tier--beskar { background: #1f2430; color: #d1d5db; }
+:root[data-theme="dark"] .req-tier--galactic { background: #1b1f3a; color: #a5b4fc; }
+:root[data-theme="dark"] .req-tier--stellar { background: #2a171c; color: #fda4af; }
+:root[data-theme="dark"] .req-tier--kyber,
+:root[data-theme="dark"] .req-tier--blue-kyber,
+:root[data-theme="dark"] .req-tier--purple-kyber,
+:root[data-theme="dark"] .req-tier--yellow-kyber { background: rgb(4 120 87 / 18%); color: #6ee7b7; }
+.keep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.keep-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+.keep-card .portrait { width: 72px; }
+.keep-card-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.need-ladder { color: var(--text-secondary); font-size: 0.84rem; }
+.keep-card--sell { background: var(--bg-sunken); }
+.roadmap-table td:first-child { white-space: nowrap; }
+.roadmap-table .ready-badge,
+.roadmap-table .safe-badge,
+.roadmap-table .hold-badge { margin-left: 6px; }
+.roadmap-table tr.is-next { background: var(--accent-soft); }
+.roadmap-table tr.is-done { color: var(--text-tertiary); }
+.roadmap-table tr.is-done .req-chip { opacity: 0.72; }
+
 footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
 
 @media (min-width: 900px) {
@@ -1065,7 +1155,9 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
 }
 
 @media (max-width: 1100px) {
-  .reputation-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .reputation-filters,
+  .optimizer-controls,
+  .optimizer-table-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tier-field { grid-column: 1 / -1; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scourge-board-head {
@@ -1116,7 +1208,9 @@ footer { margin-top: 28px; color: var(--text-tertiary); font-size: 0.8rem; }
 }
 
 @media (max-width: 720px) {
-  .reputation-filters { grid-template-columns: minmax(0, 1fr); }
+  .reputation-filters,
+  .optimizer-controls,
+  .optimizer-table-tools { grid-template-columns: minmax(0, 1fr); }
   .standing-control { flex-wrap: wrap; }
   .standing-control strong { min-width: 0; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
