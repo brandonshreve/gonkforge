@@ -8,16 +8,6 @@ const stroke = {
   strokeLinejoin: "round" as const,
 };
 
-export function BrandMark() {
-  return (
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-      <rect x="5" y="7" width="22" height="14" rx="3" {...stroke} />
-      <rect x="9" y="11" width="8" height="6" rx="1.2" {...stroke} />
-      <path d="M21 12.5h3.5M21 16h3.5M12 21v4M20 21v4M10 25h12" {...stroke} />
-    </svg>
-  );
-}
-
 export function MenuIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
