@@ -15,6 +15,7 @@ export type TabId =
   | "fusion"
   | "tracker"
   | "planner"
+  | "optimizer"
   | "credits"
   | "chips"
   | "nova"

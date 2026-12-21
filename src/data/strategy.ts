@@ -315,7 +315,8 @@ export const GUIDES: Record<GuideTab, GuideSection[]> = {
         {
           type: "list",
           items: [
-            "Look two or three rebirths ahead and craft droids you'll need again at a higher tier. A higher variant always covers a lower requirement, and a Scourge droid counts for any variant.",
+            "Look two or three rebirths ahead and craft droids you'll need again at a higher tier. A higher variant always covers a lower requirement, and a Scourge droid counts for any variant except a color-specific Kyber requirement.",
+            "There are 6 rebirth paths. Your current path is on the top-right of the Rebirth screen, and each Super Rebirth advances 1 → 2 → 3 → 4 → 5 → 6 → 1. Use the Rebirth Optimizer to see which droids to keep for your path and horizon.",
             "Fusion unlocks at rebirth 3. Fusing three copies of a droid at the same variant raises it one variant, which can beat paying chips.",
             "Super Rebirth unlocks at rebirth 12 with a Rainbow Legendary or better. It pays more the later you do it, and adds permanent credit and XP multipliers.",
             "Suggested targets: first Super Rebirth around RB 15, then 17, 19, 22, 25, 30 and 35 as your runs get faster. Super Rebirth once the next rebirth is an hour or more of play away.",

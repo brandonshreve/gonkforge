@@ -58,6 +58,13 @@ export function NavGlyph({ name }: { name: NavIcon }) {
           <path d="M8 9h8M8 12.5h5M8 16h6" {...stroke} />
         </svg>
       );
+    case "optimizer":
+      return (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M5 7h9M5 12h14M5 17h7" {...stroke} />
+          <path d="M16.5 6.2 18 8.5 21 5" {...stroke} />
+        </svg>
+      );
     case "tracker":
       return (
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
