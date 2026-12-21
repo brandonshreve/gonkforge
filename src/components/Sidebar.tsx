@@ -3,7 +3,8 @@ import { ALL_NAV_ITEMS, NAV_GROUPS } from "../data/nav";
 import type { TabId } from "../data/types";
 import type { ProgressController } from "../hooks/useProgress";
 import type { ThemeName } from "../hooks/useTheme";
-import { BrandMark, CloseIcon, MenuIcon, MoonIcon, NavGlyph, SunIcon } from "./Icons";
+import { GonkLogo } from "./GonkLogo";
+import { CloseIcon, MenuIcon, MoonIcon, NavGlyph, SunIcon } from "./Icons";
 import { ProgressCode } from "./ProgressCode";
 
 export function Sidebar({
@@ -48,7 +49,7 @@ export function Sidebar({
         </button>
         <div className="mobile-brand">
           <span className="brand-mark">
-            <BrandMark />
+            <GonkLogo />
           </span>
           <div>
             <strong>GonkForge</strong>
@@ -62,7 +63,7 @@ export function Sidebar({
       <aside className={open ? "sidebar is-open" : "sidebar"} aria-label="GonkForge">
         <div className="sidebar-brand">
           <span className="brand-mark">
-            <BrandMark />
+            <GonkLogo />
           </span>
           <div>
             <strong>GonkForge</strong>

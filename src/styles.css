@@ -132,9 +132,13 @@ h1, h2, h3, h4 { font-weight: 650; letter-spacing: -0.03em; margin: 0; }
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
+  overflow: hidden;
   flex: none;
+}
+.brand-mark svg {
+  display: block;
+  width: 36px;
+  height: 36px;
 }
 .sidebar-brand .sidebar-close { display: none; margin-left: auto; }
 
