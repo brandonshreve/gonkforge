@@ -135,7 +135,7 @@ h1, h2, h3, h4 { font-weight: 650; letter-spacing: -0.03em; margin: 0; }
   overflow: hidden;
   flex: none;
 }
-.brand-mark svg {
+.brand-mark img {
   display: block;
   width: 36px;
   height: 36px;
