@@ -22,6 +22,9 @@
         var theme = stored === "dark" ? "dark" : "light";
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
+        if (localStorage.getItem("gonkforge.sidebarCollapsed") === "collapsed") {
+          document.documentElement.dataset.sidebar = "collapsed";
+        }
       } catch (e) {}
     </script>
     <title>GonkForge — Droid Tycoon Wiki</title>
