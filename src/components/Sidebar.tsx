@@ -1,10 +1,20 @@
 import { useEffect, useState } from "react";
 import { ALL_NAV_ITEMS, NAV_GROUPS } from "../data/nav";
 import type { TabId } from "../data/types";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import type { ProgressController } from "../hooks/useProgress";
+import { useSidebarCollapsed } from "../hooks/useSidebarCollapsed";
 import type { ThemeName } from "../hooks/useTheme";
 import { GonkLogo } from "./GonkLogo";
-import { CloseIcon, MenuIcon, MoonIcon, NavGlyph, SunIcon } from "./Icons";
+import {
+  CloseIcon,
+  CollapseSidebarIcon,
+  ExpandSidebarIcon,
+  MenuIcon,
+  MoonIcon,
+  NavGlyph,
+  SunIcon,
+} from "./Icons";
 import { ProgressCode } from "./ProgressCode";
 
 export function Sidebar({
@@ -25,6 +35,9 @@ export function Sidebar({
   onOpenChange: (open: boolean) => void;
 }) {
   const [codeOpen, setCodeOpen] = useState(false);
+  const { collapsed, toggleCollapsed } = useSidebarCollapsed();
+  const desktop = useDesktopLayout();
+  const rail = desktop && collapsed;
   const current = ALL_NAV_ITEMS.find((item) => item.id === tab);
 
   useEffect(() => {
@@ -60,15 +73,32 @@ export function Sidebar({
 
       {open ? <button type="button" className="drawer-overlay" aria-label="Close navigation" onClick={() => onOpenChange(false)} /> : null}
 
-      <aside className={open ? "sidebar is-open" : "sidebar"} aria-label="GonkForge">
+      <aside
+        id="app-sidebar"
+        className={open ? "sidebar is-open" : "sidebar"}
+        aria-label="GonkForge"
+      >
         <div className="sidebar-brand">
           <span className="brand-mark">
             <GonkLogo />
           </span>
-          <div>
+          <div className="sidebar-brand-copy">
             <strong>GonkForge</strong>
             <span>Droid Tycoon</span>
           </div>
+          {desktop ? (
+            <button
+              type="button"
+              className="sidebar-collapse"
+              aria-label={rail ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!rail}
+              aria-controls="app-sidebar"
+              title={rail ? "Expand sidebar" : "Collapse sidebar"}
+              onClick={toggleCollapsed}
+            >
+              {rail ? <ExpandSidebarIcon /> : <CollapseSidebarIcon />}
+            </button>
+          ) : null}
           <button type="button" className="icon-button sidebar-close" aria-label="Close navigation" onClick={() => onOpenChange(false)}>
             <CloseIcon />
           </button>
@@ -86,6 +116,8 @@ export function Sidebar({
                     type="button"
                     className={active ? "nav-item is-on" : "nav-item"}
                     aria-current={active ? "page" : undefined}
+                    aria-label={rail ? item.label : undefined}
+                    title={rail ? item.label : undefined}
                     onClick={() => selectTab(item.id)}
                   >
                     <NavGlyph name={item.icon} />
@@ -99,13 +131,27 @@ export function Sidebar({
 
         <div className="sidebar-footer">
           <div className="theme-switch" role="group" aria-label="Theme">
-            <button type="button" className={theme === "light" ? "is-on" : ""} aria-pressed={theme === "light"} onClick={() => onTheme("light")}>
+            <button
+              type="button"
+              className={theme === "light" ? "is-on" : ""}
+              aria-pressed={theme === "light"}
+              aria-label={rail ? "Light theme" : undefined}
+              title={rail ? "Light theme" : undefined}
+              onClick={() => onTheme("light")}
+            >
               <SunIcon />
-              Light
+              <span>Light</span>
             </button>
-            <button type="button" className={theme === "dark" ? "is-on" : ""} aria-pressed={theme === "dark"} onClick={() => onTheme("dark")}>
+            <button
+              type="button"
+              className={theme === "dark" ? "is-on" : ""}
+              aria-pressed={theme === "dark"}
+              aria-label={rail ? "Dark theme" : undefined}
+              title={rail ? "Dark theme" : undefined}
+              onClick={() => onTheme("dark")}
+            >
               <MoonIcon />
-              Dark
+              <span>Dark</span>
             </button>
           </div>
           <button type="button" className="sidebar-code-toggle" aria-expanded={codeOpen} onClick={() => setCodeOpen((value) => !value)}>

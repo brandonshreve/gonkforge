@@ -24,6 +24,26 @@ export function CloseIcon() {
   );
 }
 
+export function CollapseSidebarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" {...stroke} />
+      <path d="M9.5 4.5v15" {...stroke} />
+      <path d="M15.2 9.4 12.6 12l2.6 2.6" {...stroke} />
+    </svg>
+  );
+}
+
+export function ExpandSidebarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" {...stroke} />
+      <path d="M9.5 4.5v15" {...stroke} />
+      <path d="M12.8 9.4 15.4 12l-2.6 2.6" {...stroke} />
+    </svg>
+  );
+}
+
 export function SunIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
