@@ -9,13 +9,13 @@ import {
 } from "./rebirthPaths";
 
 describe("rebirth path dataset", () => {
-  it("has 6 paths × 50 rebirths with 3 requirements each", () => {
+  it("has 6 paths × 55 rebirths with 3 requirements each", () => {
     expect(PATH_IDS).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(REBIRTH_CREDITS).toHaveLength(50);
-    expect(REBIRTH_UNLOCKS).toHaveLength(50);
+    expect(REBIRTH_CREDITS).toHaveLength(55);
+    expect(REBIRTH_UNLOCKS).toHaveLength(55);
     let rows = 0;
     for (const path of PATH_IDS) {
-      expect(REBIRTH_PATHS[path]).toHaveLength(50);
+      expect(REBIRTH_PATHS[path]).toHaveLength(55);
       for (const [index, row] of REBIRTH_PATHS[path].entries()) {
         expect(row.rebirth).toBe(index + 1);
         expect(row.droids).toHaveLength(3);
@@ -28,7 +28,29 @@ describe("rebirth path dataset", () => {
         }
       }
     }
-    expect(rows).toBe(300);
+    expect(rows).toBe(330);
+  });
+
+  it("records Red Kyber requirements for rebirths 53–55", () => {
+    expect(REBIRTH_CREDITS.slice(50)).toEqual(["3.5Qi", "5.8Qi", "9.5Qi", "15.5Qi", "26Qi"]);
+    expect(REBIRTH_PATHS[1][50]?.droids).toEqual([
+      { slug: "kl-nk", tier: "Yellow Kyber" },
+      { slug: "kt", tier: "Purple Kyber" },
+      { slug: "opti-pod", tier: "Yellow Kyber" },
+    ]);
+    expect(REBIRTH_PATHS[1][54]?.droids).toEqual([
+      { slug: "ax-l", tier: "Yellow Kyber" },
+      { slug: "ric", tier: "Red Kyber" },
+      { slug: "kx", tier: "Red Kyber" },
+    ]);
+    for (const path of PATH_IDS) {
+      const reds = REBIRTH_PATHS[path]
+        .filter((row) => row.rebirth >= 53)
+        .flatMap((row) => row.droids)
+        .filter((droid) => droid.tier === "Red Kyber");
+      expect(reds).toHaveLength(4);
+      expect(REBIRTH_PATHS[path][52]?.disputed).toMatch(/Red Kyber/);
+    }
   });
 
   it("keeps credit costs identical across paths and records the two disputed cells", () => {

@@ -10,6 +10,7 @@ import {
 } from "../data/rebirthPaths";
 import { normalize } from "../lib/normalize";
 import {
+  MAX_CURRENT_REBIRTH,
   clampCurrentRebirth,
   formatNeedLadder,
   optimizeRebirthPath,
@@ -29,19 +30,19 @@ const PATH_OPTIONS = PATH_IDS.map((path) => ({ value: String(path) as `${PathId}
 const HORIZON_OPTIONS: { value: `${Horizon}`; label: string }[] = [
   { value: "12", label: "Super Rebirth · RB 12" },
   { value: "20", label: "Deep Push · RB 20" },
-  { value: "50", label: "Full Path · RB 50" },
+  { value: "55", label: "Full Path · RB 55" },
 ];
 
 const PRESETS: { label: string; currentRebirth?: number; horizon: Horizon }[] = [
   { label: "RB 0–12 Super Rebirth Sprint", currentRebirth: 0, horizon: 12 },
   { label: "RB 13–20", horizon: 20 },
-  { label: "Full RB 1–50", horizon: 50 },
+  { label: "Full RB 1–55", horizon: 55 },
 ];
 
 const TABLE_RANGES = [
   { value: "1-12", label: "RB 1–12" },
   { value: "13-20", label: "RB 13–20" },
-  { value: "21-50", label: "RB 21–50" },
+  { value: "21-55", label: "RB 21–55" },
   { value: "all", label: "All" },
 ] as const;
 type TableRange = (typeof TABLE_RANGES)[number]["value"];
@@ -49,8 +50,8 @@ type TableRange = (typeof TABLE_RANGES)[number]["value"];
 function rangeBounds(range: TableRange): [number, number] {
   if (range === "1-12") return [1, 12];
   if (range === "13-20") return [13, 20];
-  if (range === "21-50") return [21, 50];
-  return [1, 50];
+  if (range === "21-55") return [21, 55];
+  return [1, 55];
 }
 
 function tierClass(tier: RebirthRequirementTier): string {
@@ -147,12 +148,12 @@ export function RebirthOptimizerTab() {
               <input
                 type="range"
                 min={0}
-                max={49}
+                max={MAX_CURRENT_REBIRTH}
                 value={prefs.currentRebirth}
                 aria-label="Current rebirth"
                 onChange={(event) => setCurrent(Number(event.target.value))}
               />
-              <StepButton label="+" onClick={() => setCurrent(prefs.currentRebirth + 1)} disabled={prefs.currentRebirth >= 49} />
+              <StepButton label="+" onClick={() => setCurrent(prefs.currentRebirth + 1)} disabled={prefs.currentRebirth >= MAX_CURRENT_REBIRTH} />
               <strong>RB {prefs.currentRebirth}</strong>
             </div>
           </div>
@@ -177,7 +178,7 @@ export function RebirthOptimizerTab() {
         </div>
         <Note>
           Super Rebirth loops only need droids through RB 12. Deep Push keeps anything still required through
-          RB 20 or RB 50. Keep lists are for this path only — Super Rebirth wipes non-Iconic droids, and
+          RB 20 or RB 55. Keep lists are for this path only — Super Rebirth wipes non-Iconic droids, and
           Iconics can be reclaimed for 1M Credits.
         </Note>
       </Section>
@@ -314,7 +315,7 @@ export function RebirthOptimizerTab() {
         </ul>
         <Callout lead="Keep rules">
           Required droids must be in your base. Higher tier covers lower tier. Scourge covers any
-          non-color-specific tier, including generic Kyber. Color-specific Kyber (Blue, Purple, Yellow) still
+          non-color-specific tier, including generic Kyber. Color-specific Kyber (Blue, Purple, Yellow, Red) still
           needs that color or better.
         </Callout>
       </Section>

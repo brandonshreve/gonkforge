@@ -9,11 +9,11 @@ import {
 } from "../data/rebirthPaths";
 import { RECIPES } from "../data/recipes";
 
-export const HORIZONS = [12, 20, 50] as const;
+export const HORIZONS = [12, 20, 55] as const;
 export type Horizon = (typeof HORIZONS)[number];
 
 export const MIN_CURRENT_REBIRTH = 0;
-export const MAX_CURRENT_REBIRTH = 49;
+export const MAX_CURRENT_REBIRTH = 54;
 
 export interface UpcomingNeed {
   rebirth: number;
@@ -55,7 +55,7 @@ export interface OptimizerResult {
 }
 
 export function isHorizon(value: unknown): value is Horizon {
-  return value === 12 || value === 20 || value === 50;
+  return value === 12 || value === 20 || value === 55;
 }
 
 export function clampCurrentRebirth(value: number): number {

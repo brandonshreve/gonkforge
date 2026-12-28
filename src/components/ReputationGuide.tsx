@@ -75,7 +75,7 @@ export function ReputationGuide() {
       <PageHeader title={copy.title} subtitle={copy.subtitle} />
       <MetricGrid>
         <MetricCard label="Contracts" value={`${CONTRACTS.length}`} hint="Easy, Medium, Hard, and Special" />
-        <MetricCard label="Shop upgrades" value={formatCount(UPGRADE_TOKEN_TOTAL)} hint="Tokens for all six permanent upgrades" />
+        <MetricCard label="Shop upgrades" value={formatCount(UPGRADE_TOKEN_TOTAL)} hint="Tokens for all eight permanent upgrades" />
         <MetricCard label="Max level" value={`${REPUTATION_MAX_LEVEL}`} hint={`${formatCount(REPUTATION_MAX_XP)} XP to reach 50`} />
         <MetricCard label="Boss B9" value={`Level ${BOSS_B9_LEVEL}`} hint="Free claim, then 2× Syndicate Tokens" />
       </MetricGrid>
@@ -161,7 +161,7 @@ export function ReputationGuide() {
       </Section>
 
       <Section heading="Boss B9's shop: permanent upgrades">
-        <p>All six upgrades cost {formatCount(UPGRADE_TOKEN_TOTAL)} Syndicate Tokens. Contract Specialist doubles Boss B9's bonus too, so a contract can pay 4× tokens. Cheaper Chips rounds the final cost and applies to every droid upgrade.</p>
+        <p>All eight upgrades cost {formatCount(UPGRADE_TOKEN_TOTAL)} Syndicate Tokens. Contract Specialist doubles Boss B9's bonus too, so a contract can pay 4× tokens. Cheaper Chips rounds the final cost and applies to every droid upgrade. More Nova Crates raises the daily Nova Crate limit from 3 to 4, 5, or 6.</p>
         <DataTable
           columns={["Upgrade", "Each level gives", "At max", "Cost for each level", "Reputation level needed", "Total tokens"]}
           align={["start", "start", "start", "start", "start", "end"]}

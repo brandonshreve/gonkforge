@@ -22,7 +22,8 @@ export type TabId =
   | "scourge"
   | "traits"
   | "rebirth"
-  | "reputation";
+  | "reputation"
+  | "patches";
 
 export interface IngredientRef {
   name: string;

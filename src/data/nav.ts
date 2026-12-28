@@ -11,7 +11,8 @@ export type NavIcon =
   | "scourge"
   | "traits"
   | "rebirth"
-  | "reputation";
+  | "reputation"
+  | "patches";
 
 export interface NavItem {
   id: TabId;
@@ -44,6 +45,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: "traits", label: "Traits & Companions", icon: "traits" },
       { id: "rebirth", label: "Rebirth & Crafting", icon: "rebirth" },
       { id: "reputation", label: "Reputation System", icon: "reputation" },
+      { id: "patches", label: "Patch Notes", icon: "patches" },
     ],
   },
 ];
@@ -92,6 +94,10 @@ export const PAGE_COPY: Record<TabId, { title: string; subtitle: string }> = {
   reputation: {
     title: "Reputation System",
     subtitle: "Syndicate contracts, Standing, Boss B9's shop, and what carries through Rebirth.",
+  },
+  patches: {
+    title: "Patch Notes",
+    subtitle: "Every published Droid Tycoon update, from launch through the current patch.",
   },
 };
 

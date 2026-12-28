@@ -20,11 +20,11 @@ import {
 } from "./reputation";
 
 describe("reputation catalog", () => {
-  it("keeps the verified v1.43.0 contract, upgrade, and XP totals", () => {
-    expect(CONTRACTS).toHaveLength(52);
-    expect(new Set(CONTRACTS.map((contract) => contract.id)).size).toBe(52);
-    expect(CONTRACT_TIERS.map((tier) => CONTRACTS.filter((contract) => contract.tier === tier).length)).toEqual([12, 12, 16, 12]);
-    expect(SHOP_UPGRADES).toHaveLength(6);
+  it("keeps the verified v1.43.2–v1.43.3 contract, upgrade, and XP totals", () => {
+    expect(CONTRACTS).toHaveLength(64);
+    expect(new Set(CONTRACTS.map((contract) => contract.id)).size).toBe(64);
+    expect(CONTRACT_TIERS.map((tier) => CONTRACTS.filter((contract) => contract.tier === tier).length)).toEqual([16, 16, 20, 12]);
+    expect(SHOP_UPGRADES).toHaveLength(8);
     expect(upgradeTokenTotal()).toBe(UPGRADE_TOKEN_TOTAL);
     for (const upgrade of SHOP_UPGRADES) {
       expect(upgrade.costs.reduce((sum, cost) => sum + cost, 0)).toBe(upgrade.totalTokens);
@@ -33,7 +33,7 @@ describe("reputation catalog", () => {
     expect(REPUTATION_LEVELS).toHaveLength(50);
     expect(REPUTATION_LEVELS[0]).toEqual({ level: 1, totalXp: 0, xpToNext: 170 });
     expect(REPUTATION_LEVELS[49]).toEqual({ level: 50, totalXp: REPUTATION_MAX_XP, xpToNext: null });
-    expect(REPUTATION_RANKS.map((rank) => rank.totalXp)).toEqual([0, 2_185, 6_935, 21_685, 60_735, 193_285]);
+    expect(REPUTATION_RANKS.map((rank) => rank.totalXp)).toEqual([0, 2_185, 6_935, 21_685, 60_735, 230_735]);
     expect(REPUTATION_RANKS.find((rank) => rank.level === BOSS_B9_LEVEL)?.name).toBe("Underboss");
   });
 
@@ -77,7 +77,7 @@ describe("contract payouts", () => {
   });
 
   it("filters contracts by tier and search text", () => {
-    expect(filterContracts(CONTRACTS, { tier: "Hard", query: "" })).toHaveLength(16);
+    expect(filterContracts(CONTRACTS, { tier: "Hard", query: "" })).toHaveLength(20);
     expect(filterContracts(CONTRACTS, { tier: "All", query: "kingpin" }).map((contract) => contract.id)).toEqual(["special-kingpin"]);
     expect(filterContracts(CONTRACTS, { tier: "Easy", query: "launderer" })).toHaveLength(1);
     expect(filterContracts(CONTRACTS, { tier: "Special", query: "launderer" })).toHaveLength(0);

@@ -1,6 +1,6 @@
 # GonkForge
 
-Wiki and toolbox for Fortnite's Star Wars Droid Tycoon: all 28 fixed fusion recipes, the 101-droid dex in book order, a Scourge craft planner, a Rebirth Path Optimizer for all 6 paths, and the strategy notes for credits, Upgrade Chips, Nova Crystals, traits, rebirth, and the Reputation System. Checked against game data from v1.41 through v1.43.0.
+Wiki and toolbox for Fortnite's Star Wars Droid Tycoon: all 28 fixed fusion recipes, the 101-droid dex in book order, a Scourge craft planner, a Rebirth Path Optimizer for all 6 paths, strategy notes for credits, Upgrade Chips, Nova Crystals, traits, rebirth, and the Reputation System, and patch notes for every published update from launch through v1.43.3. Checked against game data from v1.41 through v1.43.3, including Red Kyber, rebirths 51–55, and the v1.43.2 Reputation rebalance.
 
 Progress (Droidex tiers, Scourgedex checks, and Scourge-on-hand counts) is saved in this browser and can be moved with a `DT1|` progress code.
 
@@ -24,6 +24,10 @@ npm run build
 ```
 
 `npm run preview:worker` builds the site and serves it with Wrangler the same way the Worker will.
+
+## Keeping the dashboard current
+
+`src/data/version.ts` is the source of truth for the tracked game version and last community check. The footer reads that file. A daily GitHub Action runs `node scripts/check-community-sources.mjs` and fails when Droidex reports a newer game version or DroidIndex lists a different rebirth count. When that happens, update the path tables, Reputation catalog, strategy notes, and `src/data/patches.ts`, then bump `TRACKED_GAME_VERSION` and `DATA_CHECKED_ON`. The newest numbered patch in the Patch Notes list must match `TRACKED_GAME_VERSION`.
 
 ## Deploy to gonkforge.brandonshreve.dev
 

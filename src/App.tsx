@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FusionTab } from "./components/FusionTab";
 import { GuideView } from "./components/GuideView";
+import { PatchNotes } from "./components/PatchNotes";
 import { PlannerTab } from "./components/PlannerTab";
 import { RebirthOptimizerTab } from "./components/RebirthOptimizerTab";
 import { ReputationGuide } from "./components/ReputationGuide";
@@ -9,6 +10,7 @@ import { TrackerTab } from "./components/TrackerTab";
 import { Button, Callout, Section } from "./components/Controls";
 import { PAGE_COPY } from "./data/nav";
 import { GUIDES, type GuideTab } from "./data/strategy";
+import { DATA_VERSION_SUMMARY } from "./data/version";
 import type { TabId } from "./data/types";
 import { useProgress } from "./hooks/useProgress";
 import { useTheme } from "./hooks/useTheme";
@@ -72,10 +74,13 @@ export default function App() {
           <div role="region" id="panel-reputation" aria-label={PAGE_COPY.reputation.title} hidden={tab !== "reputation"}>
             <ReputationGuide />
           </div>
+          <div role="region" id="panel-patches" aria-label={PAGE_COPY.patches.title} hidden={tab !== "patches"}>
+            <PatchNotes />
+          </div>
         </main>
 
         <footer>
-          <p>Checked against Droidex (v1.41–v1.43.0), DroidIndex and Droid Tycoon Helper (v1.42–v1.43). Rebirth path tables and Reputation System data are from v1.43. Droid pictures from Droidex and DroidIndex.</p>
+          <p>{DATA_VERSION_SUMMARY}</p>
         </footer>
       </div>
     </div>
