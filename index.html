@@ -2,13 +2,18 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="GonkForge is a Droid Tycoon wiki with all 28 fusion recipes, a 101-droid dex tracker, a Scourge craft planner, and strategy for credits, chips, Nova, traits, rebirth, and Reputation."
     />
     <meta name="theme-color" content="#F7F7F8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="GonkForge" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
@@ -22,6 +27,9 @@
         var theme = stored === "dark" ? "dark" : "light";
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
+        var themeColor = theme === "dark" ? "#0F1115" : "#F7F7F8";
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", themeColor);
         if (localStorage.getItem("gonkforge.sidebarCollapsed") === "collapsed") {
           document.documentElement.dataset.sidebar = "collapsed";
         }

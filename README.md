@@ -4,6 +4,10 @@ Wiki and toolbox for Fortnite's Star Wars Droid Tycoon: all 28 fixed fusion reci
 
 Progress (Droidex tiers, Scourgedex checks, and Scourge-on-hand counts) is saved in this browser and can be moved with a `DT1|` progress code.
 
+## Install as an app
+
+GonkForge is a Progressive Web App. On iPhone or iPad, open the site in Safari and use Share → Add to Home Screen. On desktop Chrome, Edge, or Android Chrome, use the browser install prompt or the Install app menu item. The installed app opens full-screen in standalone mode.
+
 ## Local development
 
 ```bash
