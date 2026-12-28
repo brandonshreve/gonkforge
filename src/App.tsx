@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FusionTab } from "./components/FusionTab";
 import { GuideView } from "./components/GuideView";
+import { PatchNotes } from "./components/PatchNotes";
 import { PlannerTab } from "./components/PlannerTab";
 import { RebirthOptimizerTab } from "./components/RebirthOptimizerTab";
 import { ReputationGuide } from "./components/ReputationGuide";
@@ -72,6 +73,9 @@ export default function App() {
           ))}
           <div role="region" id="panel-reputation" aria-label={PAGE_COPY.reputation.title} hidden={tab !== "reputation"}>
             <ReputationGuide />
+          </div>
+          <div role="region" id="panel-patches" aria-label={PAGE_COPY.patches.title} hidden={tab !== "patches"}>
+            <PatchNotes />
           </div>
         </main>
 

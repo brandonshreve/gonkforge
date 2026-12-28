@@ -142,5 +142,12 @@ export function NavGlyph({ name }: { name: NavIcon }) {
           <path d="M5 20h14" {...stroke} />
         </svg>
       );
+    case "patches":
+      return (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M7 4.5h7.2L18.5 9v10.5H7A1.5 1.5 0 0 1 5.5 18V6A1.5 1.5 0 0 1 7 4.5Z" {...stroke} />
+          <path d="M14 4.8V9h4.2M8.5 12.5h7M8.5 15.5h5" {...stroke} />
+        </svg>
+      );
   }
 }

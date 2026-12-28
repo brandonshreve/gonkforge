@@ -4,13 +4,27 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const versionSource = readFileSync(join(root, "src/data/version.ts"), "utf8");
+const patchSource = readFileSync(join(root, "src/data/patches.ts"), "utf8");
 const tracked = versionSource.match(/TRACKED_GAME_VERSION = "([^"]+)"/)?.[1];
 const maxRebirth = versionSource.match(/MAX_REBIRTH = (\d+)/)?.[1];
+const latestPatch = patchSource.match(/version: "([^"]+)"/)?.[1];
 
 if (!tracked || !maxRebirth) {
   console.error("Could not read TRACKED_GAME_VERSION or MAX_REBIRTH from src/data/version.ts");
   process.exit(1);
 }
+
+if (!latestPatch) {
+  console.error("Could not read the newest patch version from src/data/patches.ts");
+  process.exit(1);
+}
+
+const normalizedPatch = latestPatch.split(".").length === 2 ? `${latestPatch}.0` : latestPatch;
+if (normalizedPatch !== tracked) {
+  console.error(`Patch notes start at v${latestPatch}, but GonkForge tracks v${tracked}. Add the new patch notes.`);
+  process.exit(1);
+}
+console.log(`Patch notes include the tracked version v${tracked}.`);
 
 async function fetchText(url) {
   const response = await fetch(url, {
