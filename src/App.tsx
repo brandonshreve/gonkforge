@@ -9,6 +9,7 @@ import { TrackerTab } from "./components/TrackerTab";
 import { Button, Callout, Section } from "./components/Controls";
 import { PAGE_COPY } from "./data/nav";
 import { GUIDES, type GuideTab } from "./data/strategy";
+import { DATA_VERSION_SUMMARY } from "./data/version";
 import type { TabId } from "./data/types";
 import { useProgress } from "./hooks/useProgress";
 import { useTheme } from "./hooks/useTheme";
@@ -75,7 +76,7 @@ export default function App() {
         </main>
 
         <footer>
-          <p>Checked against Droidex (v1.41–v1.43.0), DroidIndex and Droid Tycoon Helper (v1.42–v1.43). Rebirth path tables and Reputation System data are from v1.43. Droid pictures from Droidex and DroidIndex.</p>
+          <p>{DATA_VERSION_SUMMARY}</p>
         </footer>
       </div>
     </div>

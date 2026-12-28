@@ -13,6 +13,7 @@ export const REBIRTH_REQUIREMENT_TIERS = [
   "Blue Kyber",
   "Purple Kyber",
   "Yellow Kyber",
+  "Red Kyber",
 ] as const;
 export type RebirthRequirementTier = (typeof REBIRTH_REQUIREMENT_TIERS)[number];
 
@@ -28,6 +29,7 @@ export const TIER_RANK: Record<RebirthRequirementTier, number> = {
   "Blue Kyber": 8,
   "Purple Kyber": 9,
   "Yellow Kyber": 10,
+  "Red Kyber": 11,
 };
 
 export interface RebirthRequirement {
@@ -93,7 +95,12 @@ export const REBIRTH_CREDITS: readonly string[] = [
   "500Qa",
   "800Qa",
   "1.3Qi",
-  "2.1Qi"
+  "2.1Qi",
+  "3.5Qi",
+  "5.8Qi",
+  "9.5Qi",
+  "15.5Qi",
+  "26Qi",
 ];
 
 export const REBIRTH_UNLOCKS: readonly string[] = [
@@ -146,7 +153,12 @@ export const REBIRTH_UNLOCKS: readonly string[] = [
   "",
   "",
   "",
-  "Base Paint"
+  "Base Paint",
+  "Offline time +1 hour, 500 Nova Crystals",
+  "Critical Amount +30%, 500 Nova Crystals",
+  "Offline earnings +10%, 550 Nova Crystals",
+  "Critical Amount +30%, 550 Nova Crystals",
+  "Critical Amount +35%, 600 Nova Crystals",
 ];
 
 export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
@@ -451,6 +463,37 @@ export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
       unlocks: REBIRTH_UNLOCKS[49],
       droids: [{ slug: "n-ul", tier: "Purple Kyber" }, { slug: "ric-1200", tier: "Yellow Kyber" }, { slug: "jo9-4mn", tier: "Yellow Kyber" }],
     },
+    {
+      rebirth: 51,
+      credits: REBIRTH_CREDITS[50],
+      unlocks: REBIRTH_UNLOCKS[50],
+      droids: [{ slug: "kl-nk", tier: "Yellow Kyber" }, { slug: "kt", tier: "Purple Kyber" }, { slug: "opti-pod", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 52,
+      credits: REBIRTH_CREDITS[51],
+      unlocks: REBIRTH_UNLOCKS[51],
+      droids: [{ slug: "riv-3t", tier: "Yellow Kyber" }, { slug: "orb-walker", tier: "Yellow Kyber" }, { slug: "lo", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 53,
+      credits: REBIRTH_CREDITS[52],
+      unlocks: REBIRTH_UNLOCKS[52],
+      droids: [{ slug: "lug-g", tier: "Yellow Kyber" }, { slug: "amp-walker", tier: "Yellow Kyber" }, { slug: "loadlifter", tier: "Red Kyber" }],
+      disputed: "DroidIndex lists Yellow Kyber Loadlifter for Path 1 RB 53. Droidex and Droid Tycoon Helper list Red Kyber. This table uses Red — check in game.",
+    },
+    {
+      rebirth: 54,
+      credits: REBIRTH_CREDITS[53],
+      unlocks: REBIRTH_UNLOCKS[53],
+      droids: [{ slug: "x-onk", tier: "Yellow Kyber" }, { slug: "mo-trak", tier: "Yellow Kyber" }, { slug: "opti-strk", tier: "Red Kyber" }],
+    },
+    {
+      rebirth: 55,
+      credits: REBIRTH_CREDITS[54],
+      unlocks: REBIRTH_UNLOCKS[54],
+      droids: [{ slug: "ax-l", tier: "Yellow Kyber" }, { slug: "ric", tier: "Red Kyber" }, { slug: "kx", tier: "Red Kyber" }],
+    },
   ],
   2: [
     {
@@ -754,6 +797,37 @@ export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
       unlocks: REBIRTH_UNLOCKS[49],
       droids: [{ slug: "ro-tor", tier: "Purple Kyber" }, { slug: "util-tec", tier: "Yellow Kyber" }, { slug: "mph", tier: "Yellow Kyber" }],
     },
+    {
+      rebirth: 51,
+      credits: REBIRTH_CREDITS[50],
+      unlocks: REBIRTH_UNLOCKS[50],
+      droids: [{ slug: "scrp-r", tier: "Yellow Kyber" }, { slug: "r6", tier: "Purple Kyber" }, { slug: "amp-walker", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 52,
+      credits: REBIRTH_CREDITS[51],
+      unlocks: REBIRTH_UNLOCKS[51],
+      droids: [{ slug: "arm-core", tier: "Yellow Kyber" }, { slug: "snow-mouse", tier: "Yellow Kyber" }, { slug: "gunrunner", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 53,
+      credits: REBIRTH_CREDITS[52],
+      unlocks: REBIRTH_UNLOCKS[52],
+      droids: [{ slug: "orb-xl", tier: "Yellow Kyber" }, { slug: "drft-r", tier: "Yellow Kyber" }, { slug: "mono-wlkr", tier: "Red Kyber" }],
+      disputed: "DroidIndex lists Yellow Kyber Mono-WLKR for Path 2 RB 53. Droidex and Droid Tycoon Helper list Red Kyber. This table uses Red — check in game.",
+    },
+    {
+      rebirth: 54,
+      credits: REBIRTH_CREDITS[53],
+      unlocks: REBIRTH_UNLOCKS[53],
+      droids: [{ slug: "fus-3", tier: "Yellow Kyber" }, { slug: "strike-orb", tier: "Yellow Kyber" }, { slug: "r2", tier: "Red Kyber" }],
+    },
+    {
+      rebirth: 55,
+      credits: REBIRTH_CREDITS[54],
+      unlocks: REBIRTH_UNLOCKS[54],
+      droids: [{ slug: "riv-3t", tier: "Yellow Kyber" }, { slug: "pz", tier: "Red Kyber" }, { slug: "tri-tek", tier: "Red Kyber" }],
+    },
   ],
   3: [
     {
@@ -1055,6 +1129,37 @@ export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
       credits: REBIRTH_CREDITS[49],
       unlocks: REBIRTH_UNLOCKS[49],
       droids: [{ slug: "hv-ee", tier: "Purple Kyber" }, { slug: "kx", tier: "Yellow Kyber" }, { slug: "bb", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 51,
+      credits: REBIRTH_CREDITS[50],
+      unlocks: REBIRTH_UNLOCKS[50],
+      droids: [{ slug: "kl-nk", tier: "Yellow Kyber" }, { slug: "sen-tri", tier: "Purple Kyber" }, { slug: "cyclo-grav", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 52,
+      credits: REBIRTH_CREDITS[51],
+      unlocks: REBIRTH_UNLOCKS[51],
+      droids: [{ slug: "n-ul", tier: "Yellow Kyber" }, { slug: "ric", tier: "Yellow Kyber" }, { slug: "lep", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 53,
+      credits: REBIRTH_CREDITS[52],
+      unlocks: REBIRTH_UNLOCKS[52],
+      droids: [{ slug: "opt-ar", tier: "Yellow Kyber" }, { slug: "b2-heavy", tier: "Yellow Kyber" }, { slug: "trak-r", tier: "Red Kyber" }],
+      disputed: "DroidIndex lists Yellow Kyber TRAK-R for Path 3 RB 53. Droidex and Droid Tycoon Helper list Red Kyber. This table uses Red — check in game.",
+    },
+    {
+      rebirth: 54,
+      credits: REBIRTH_CREDITS[53],
+      unlocks: REBIRTH_UNLOCKS[53],
+      droids: [{ slug: "ro-tor", tier: "Yellow Kyber" }, { slug: "groundmech", tier: "Yellow Kyber" }, { slug: "b2-super", tier: "Red Kyber" }],
+    },
+    {
+      rebirth: 55,
+      credits: REBIRTH_CREDITS[54],
+      unlocks: REBIRTH_UNLOCKS[54],
+      droids: [{ slug: "qik-bit", tier: "Yellow Kyber" }, { slug: "loadlifter", tier: "Red Kyber" }, { slug: "drft-r", tier: "Red Kyber" }],
     },
   ],
   4: [
@@ -1358,6 +1463,37 @@ export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
       unlocks: REBIRTH_UNLOCKS[49],
       droids: [{ slug: "skm-mr", tier: "Purple Kyber" }, { slug: "loadlifter", tier: "Yellow Kyber" }, { slug: "strike-orb", tier: "Yellow Kyber" }],
     },
+    {
+      rebirth: 51,
+      credits: REBIRTH_CREDITS[50],
+      unlocks: REBIRTH_UNLOCKS[50],
+      droids: [{ slug: "low-mo", tier: "Yellow Kyber" }, { slug: "lep", tier: "Purple Kyber" }, { slug: "b2-heavy", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 52,
+      credits: REBIRTH_CREDITS[51],
+      unlocks: REBIRTH_UNLOCKS[51],
+      droids: [{ slug: "ax-l", tier: "Yellow Kyber" }, { slug: "tri-tek", tier: "Yellow Kyber" }, { slug: "mo-trak", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 53,
+      credits: REBIRTH_CREDITS[52],
+      unlocks: REBIRTH_UNLOCKS[52],
+      droids: [{ slug: "hv-ee", tier: "Yellow Kyber" }, { slug: "ig", tier: "Yellow Kyber" }, { slug: "mono-wlkr", tier: "Red Kyber" }],
+      disputed: "DroidIndex lists Yellow Kyber MONO-WLKR for Path 4 RB 53. Droidex and Droid Tycoon Helper list Red Kyber. This table uses Red — check in game.",
+    },
+    {
+      rebirth: 54,
+      credits: REBIRTH_CREDITS[53],
+      unlocks: REBIRTH_UNLOCKS[53],
+      droids: [{ slug: "strd-3", tier: "Yellow Kyber" }, { slug: "trak-r", tier: "Yellow Kyber" }, { slug: "b2-super", tier: "Red Kyber" }],
+    },
+    {
+      rebirth: 55,
+      credits: REBIRTH_CREDITS[54],
+      unlocks: REBIRTH_UNLOCKS[54],
+      droids: [{ slug: "n-ul", tier: "Yellow Kyber" }, { slug: "pz", tier: "Red Kyber" }, { slug: "ric-1200", tier: "Red Kyber" }],
+    },
   ],
   5: [
     {
@@ -1659,6 +1795,37 @@ export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
       credits: REBIRTH_CREDITS[49],
       unlocks: REBIRTH_UNLOCKS[49],
       droids: [{ slug: "tor-q", tier: "Purple Kyber" }, { slug: "egl", tier: "Yellow Kyber" }, { slug: "snow-mouse", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 51,
+      credits: REBIRTH_CREDITS[50],
+      unlocks: REBIRTH_UNLOCKS[50],
+      droids: [{ slug: "srv-o", tier: "Yellow Kyber" }, { slug: "haul-r", tier: "Purple Kyber" }, { slug: "cyclens", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 52,
+      credits: REBIRTH_CREDITS[51],
+      unlocks: REBIRTH_UNLOCKS[51],
+      droids: [{ slug: "x-onk", tier: "Yellow Kyber" }, { slug: "strike-orb", tier: "Yellow Kyber" }, { slug: "tri-tek", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 53,
+      credits: REBIRTH_CREDITS[52],
+      unlocks: REBIRTH_UNLOCKS[52],
+      droids: [{ slug: "bi-bit", tier: "Yellow Kyber" }, { slug: "util-tec", tier: "Yellow Kyber" }, { slug: "b2-heavy", tier: "Red Kyber" }],
+      disputed: "DroidIndex lists Yellow Kyber B2 Heavy for Path 5 RB 53. Droidex and Droid Tycoon Helper list Red Kyber. This table uses Red — check in game.",
+    },
+    {
+      rebirth: 54,
+      credits: REBIRTH_CREDITS[53],
+      unlocks: REBIRTH_UNLOCKS[53],
+      droids: [{ slug: "mo-tro", tier: "Yellow Kyber" }, { slug: "mo-trak", tier: "Yellow Kyber" }, { slug: "ig", tier: "Red Kyber" }],
+    },
+    {
+      rebirth: 55,
+      credits: REBIRTH_CREDITS[54],
+      unlocks: REBIRTH_UNLOCKS[54],
+      droids: [{ slug: "skm-mr", tier: "Yellow Kyber" }, { slug: "tda", tier: "Red Kyber" }, { slug: "proto-roller", tier: "Red Kyber" }],
     },
   ],
   6: [
@@ -1963,6 +2130,37 @@ export const REBIRTH_PATHS: Record<PathId, RebirthRow[]> = {
       unlocks: REBIRTH_UNLOCKS[49],
       droids: [{ slug: "fus-3", tier: "Purple Kyber" }, { slug: "lom", tier: "Yellow Kyber" }, { slug: "opti-strk", tier: "Yellow Kyber" }],
     },
+    {
+      rebirth: 51,
+      credits: REBIRTH_CREDITS[50],
+      unlocks: REBIRTH_UNLOCKS[50],
+      droids: [{ slug: "lug-g", tier: "Yellow Kyber" }, { slug: "bb", tier: "Purple Kyber" }, { slug: "amp-walker", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 52,
+      credits: REBIRTH_CREDITS[51],
+      unlocks: REBIRTH_UNLOCKS[51],
+      droids: [{ slug: "axi-pod", tier: "Yellow Kyber" }, { slug: "strike-orb", tier: "Yellow Kyber" }, { slug: "mo-trak", tier: "Yellow Kyber" }],
+    },
+    {
+      rebirth: 53,
+      credits: REBIRTH_CREDITS[52],
+      unlocks: REBIRTH_UNLOCKS[52],
+      droids: [{ slug: "scrp-r", tier: "Yellow Kyber" }, { slug: "cyclens", tier: "Yellow Kyber" }, { slug: "mecha-droid", tier: "Red Kyber" }],
+      disputed: "DroidIndex lists Yellow Kyber MECHA-DROID for Path 6 RB 53. Droidex and Droid Tycoon Helper list Red Kyber. This table uses Red — check in game.",
+    },
+    {
+      rebirth: 54,
+      credits: REBIRTH_CREDITS[53],
+      unlocks: REBIRTH_UNLOCKS[53],
+      droids: [{ slug: "orb-xl", tier: "Yellow Kyber" }, { slug: "trak-r", tier: "Yellow Kyber" }, { slug: "ig", tier: "Red Kyber" }],
+    },
+    {
+      rebirth: 55,
+      credits: REBIRTH_CREDITS[54],
+      unlocks: REBIRTH_UNLOCKS[54],
+      droids: [{ slug: "ro-tor", tier: "Yellow Kyber" }, { slug: "pz", tier: "Red Kyber" }, { slug: "mono-wlkr", tier: "Red Kyber" }],
+    },
   ],
 };
 
@@ -1972,6 +2170,7 @@ export const PATH_CALLOUTS: Record<PathId, string[]> = {
     "Groundmech climbs Default (RB 4) → Gold (RB 6) → Rainbow (RB 9) → Beskar (RB 21). Keep and upgrade it rather than recrafting.",
     "BB9 first appears at RB 11 and returns at RB 15 Gold, 18 Diamond, 24 Beskar, 35 Stellar, and 38 Kyber.",
     "The RB 12 trio — Gold PROTO-ROLLER, MECHA-DROID, and MONO-WLKR — is the backbone of RB 13–20. Hold all three if you plan to Super Rebirth around RB 15.",
+    "RB 51–55 are color-locked Kyber. Path 1 needs Red Loadlifter at RB 53, Red OPTI-STRK at RB 54, and Red RIC plus Red KX at RB 55. A higher Kyber color covers a lower one.",
   ],
   2: [
     "RB 1 asks for ID10, Mouse, and Gonk. None of those three return later on Path 2.",
@@ -1979,24 +2178,28 @@ export const PATH_CALLOUTS: Record<PathId, string[]> = {
     "B2 Super appears at RB 8 Gold, 10 Diamond, 13 Rainbow, 31 Stellar, and 38 Kyber.",
     "ORB-WALKER at RB 4 Default comes back at RB 12 Rainbow and RB 37 Kyber.",
     "Path 2 RB 17 is disputed between R7 and B2-RP. This table uses Diamond R7 — check in game.",
+    "RB 51–55 are color-locked Kyber. Path 2 needs Red MONO-WLKR at RB 53, Red R2 at RB 54, and Red PZ plus Red TRI-TEK at RB 55. A higher Kyber color covers a lower one.",
   ],
   3: [
     "RB 1 asks for Mouse, Pit, and Gonk. None of those three return later on Path 3.",
     "Paths 3 and 4 share RB 2 and RB 4–13, so most early keep advice is the same on both paths.",
     "Upgrade chains: R3, 2BB, and Senate Hovercam (RB 2 Default → RB 5 Gold → RB 8/10 Rainbow); R5, R4, and BDX Explorer (RB 3 → RB 6 Diamond → RB 9 Rainbow).",
     "RB 7–9 trios are mostly finished afterwards, so slots free up around RB 9–10. RB 10 introduces Groundmech and TRAK-R, reused at RB 12 Gold.",
+    "RB 51–55 are color-locked Kyber. Path 3 needs Red TRAK-R at RB 53, Red B2 Super at RB 54, and Red Loadlifter plus Red DRFT-R at RB 55. A higher Kyber color covers a lower one.",
   ],
   4: [
     "RB 1 asks for ID10, Pit, and DRK-1 Probe. None of those three return later on Path 4.",
     "RB 3 asks for Gold R5 and Gold R8, where Path 3 asks Default — Path 4 is slightly more upgrade-heavy early.",
     "Paths 3 and 4 share RB 2 and RB 4–13, then Path 4 diverges at RB 14 (Diamond BAL-CORE, Diamond Groundmech, Rainbow TRAK-R).",
     "BAL-CORE Rainbow at RB 12 returns at RB 14 Diamond and RB 36 Kyber — hold it.",
+    "RB 51–55 are color-locked Kyber. Path 4 needs Red MONO-WLKR at RB 53, Red B2 Super at RB 54, and Red PZ plus Red RIC-1200 at RB 55. A higher Kyber color covers a lower one.",
   ],
   5: [
     "RB 1 asks for ID10, Mouse, and Gonk. Mouse returns only at RB 36 Kyber.",
     "Bottleneck: RB 2 needs Gold Imperial Probe, and RB 10 needs Beskar Imperial Probe — the only Beskar requirement before RB 21 on any path. Hold Imperial Probe from RB 2 and plan chips for Beskar by RB 10.",
     "BAL-CORE Gold at RB 5 returns at RB 12 Rainbow.",
     "R2 Gold at RB 7 returns at RB 13 Diamond and RB 37 Kyber. TRAK-R from RB 10 returns at RB 12, 14, 32, and 38.",
+    "RB 51–55 are color-locked Kyber. Path 5 needs Red B2 Heavy at RB 53, Red IG at RB 54, and Red TDA plus Red PROTO-ROLLER at RB 55. A higher Kyber color covers a lower one.",
   ],
   6: [
     "Gonk is the signature droid of Path 6: RB 1 Default → RB 5 Gold → RB 9 Diamond → RB 12 Rainbow → RB 21 Beskar → RB 36 Kyber. Keep one Gonk and keep upgrading it.",
@@ -2004,6 +2207,7 @@ export const PATH_CALLOUTS: Record<PathId, string[]> = {
     "EGL starts at RB 6 Default and returns at RB 9 Gold, 14 Diamond, 17 Rainbow, 21 Beskar, and later 37 Kyber. KT and MPH start at RB 7/8 and recur through RB 38.",
     "Path 6 reaches Rainbow requirements later than other paths — the first Rainbow is Gonk at RB 12.",
     "Path 6 RB 19 PROTO-ROLLER tier is disputed (Gold vs Diamond). This table uses Gold — check in game.",
+    "RB 51–55 are color-locked Kyber. Path 6 needs Red MECHA-DROID at RB 53, Red IG at RB 54, and Red PZ plus Red MONO-WLKR at RB 55. A higher Kyber color covers a lower one.",
   ],
 };
 

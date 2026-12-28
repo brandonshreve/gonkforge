@@ -1133,6 +1133,7 @@ td.num { text-align: right; }
 .req-tier--blue-kyber,
 .req-tier--purple-kyber,
 .req-tier--yellow-kyber { background: #ecfdf5; color: #047857; }
+.req-tier--red-kyber { background: #fef2f2; color: #b91c1c; }
 :root[data-theme="dark"] .req-tier--gold { background: #2a2114; color: #fbbf24; }
 :root[data-theme="dark"] .req-tier--diamond { background: #172033; color: #93c5fd; }
 :root[data-theme="dark"] .req-tier--rainbow { background: #221b33; color: #c4b5fd; }
@@ -1143,6 +1144,7 @@ td.num { text-align: right; }
 :root[data-theme="dark"] .req-tier--blue-kyber,
 :root[data-theme="dark"] .req-tier--purple-kyber,
 :root[data-theme="dark"] .req-tier--yellow-kyber { background: rgb(4 120 87 / 18%); color: #6ee7b7; }
+:root[data-theme="dark"] .req-tier--red-kyber { background: rgb(185 28 28 / 22%); color: #fca5a5; }
 .keep-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

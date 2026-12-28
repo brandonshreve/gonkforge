@@ -49,7 +49,7 @@ describe("optimizeRebirthPath", () => {
     expect(sprint.keep).toEqual([]);
     expect(sprint.sell.some((entry) => entry.slug === "gonk")).toBe(true);
 
-    const deep = optimizeRebirthPath(6, 12, 50);
+    const deep = optimizeRebirthPath(6, 12, 55);
     const gonk = deep.keep.find((entry) => entry.slug === "gonk");
     expect(gonk?.needs).toEqual([
       { rebirth: 21, tier: "Beskar" },
@@ -59,7 +59,7 @@ describe("optimizeRebirthPath", () => {
   });
 
   it("sells Path 1's opening trio after RB 1 because they never return", () => {
-    const afterOne = optimizeRebirthPath(1, 1, 50);
+    const afterOne = optimizeRebirthPath(1, 1, 55);
     expect(afterOne.sell.map((entry) => entry.slug).sort()).toEqual(["cb", "drk-1-probe", "pit"]);
     expect(afterOne.nextRebirth?.droids.map((droid) => droid.slug)).toEqual(["bdx-explorer", "2bb", "bal-core"]);
   });
@@ -84,13 +84,18 @@ describe("rebirth optimizer prefs", () => {
     expect(sanitizeRebirthOptimizerPrefs(null)).toEqual({ path: 1, currentRebirth: 0, horizon: 12 });
     expect(sanitizeRebirthOptimizerPrefs({ path: 9, currentRebirth: 80, horizon: 15 })).toEqual({
       path: 1,
-      currentRebirth: 49,
+      currentRebirth: 54,
       horizon: 12,
     });
     expect(sanitizeRebirthOptimizerPrefs({ path: 6, currentRebirth: 7, horizon: 50 })).toEqual({
       path: 6,
       currentRebirth: 7,
-      horizon: 50,
+      horizon: 55,
+    });
+    expect(sanitizeRebirthOptimizerPrefs({ path: 6, currentRebirth: 7, horizon: 55 })).toEqual({
+      path: 6,
+      currentRebirth: 7,
+      horizon: 55,
     });
   });
 });

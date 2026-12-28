@@ -10,7 +10,8 @@
     "preview:worker": "vite build && wrangler dev",
     "deploy": "vite build && wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:sources": "node scripts/check-community-sources.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

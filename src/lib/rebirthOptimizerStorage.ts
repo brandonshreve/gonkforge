@@ -17,14 +17,14 @@ export const DEFAULT_REBIRTH_OPTIMIZER_PREFS: RebirthOptimizerPrefs = {
 
 export function sanitizeRebirthOptimizerPrefs(value: unknown): RebirthOptimizerPrefs {
   if (!value || typeof value !== "object") return { ...DEFAULT_REBIRTH_OPTIMIZER_PREFS };
-  const raw = value as Partial<RebirthOptimizerPrefs>;
+  const raw = value as Omit<Partial<RebirthOptimizerPrefs>, "horizon"> & { horizon?: unknown };
   return {
     path: isPathId(raw.path) ? raw.path : DEFAULT_REBIRTH_OPTIMIZER_PREFS.path,
     currentRebirth:
       typeof raw.currentRebirth === "number"
         ? clampCurrentRebirth(raw.currentRebirth)
         : DEFAULT_REBIRTH_OPTIMIZER_PREFS.currentRebirth,
-    horizon: isHorizon(raw.horizon) ? raw.horizon : DEFAULT_REBIRTH_OPTIMIZER_PREFS.horizon,
+    horizon: raw.horizon === 50 ? 55 : isHorizon(raw.horizon) ? raw.horizon : DEFAULT_REBIRTH_OPTIMIZER_PREFS.horizon,
   };
 }
 
